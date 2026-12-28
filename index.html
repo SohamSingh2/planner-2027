@@ -192,7 +192,7 @@ let phase='';
 function scene(){
   const h=new Date().getHours()+new Date().getMinutes()/60,sky=meta().sky,p=sky!=='auto'?sky:h<5.5||h>=20?'night':h<8.5?'dawn':h<16.5?'day':'dusk',lit=p!=='day'||!!T;const thin=innerWidth<620;if(p+lit+thin===phase)return;phase=p+lit+thin;$('scene').setAttribute('viewBox',thin?'470 0 420 420':'0 0 1200 420');
   const B='#22398a',D='#1a2c6e',M='#6f84cf',L='#b9c4ee',W='#fdfdfa',R='#ee4b3a',Y='#ffc426',n=p==='night';
-  const S={night:[B,D,Y],dawn:[Y,R,R],day:[W,L,Y],dusk:[R,'#c9331f',Y]}[p];
+  const S={night:[B,D,Y],dawn:[Y,R,R],day:[L,W,Y],dusk:[R,'#c9331f',Y]}[p];
   // halftone: dots shrink from the top of the sky down, like a screen print
   let dots='';for(let j=0;j<17;j++){const q=4.6*(1-j/17);for(let x=(j%2)*6;x<1210;x+=12)dots+=`M${(x-q).toFixed(1)} ${j*10+4}a${q.toFixed(1)} ${q.toFixed(1)} 0 102 0a${q.toFixed(1)} ${q.toFixed(1)} 0 10-2 0`.replace('102 0',`10${(2*q).toFixed(1)} 0`).replace('10-2 0',`10-${(2*q).toFixed(1)} 0`)}
   const pat=(id,c,q)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="4" cy="4" r="${q}" fill="${c}"/></pattern>`;
