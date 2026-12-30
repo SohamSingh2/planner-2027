@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 planner</title>
 <meta name="description" content="Type your day in one sentence. Track tasks, habits, goals, focus, workouts, sleep, books, spending and a journal. Works offline and keeps your data on your device.">
 <meta name="theme-color" content="#fdfdfa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16245a" media="(prefers-color-scheme:dark)">
@@ -19,7 +20,7 @@
  <div class="hello"><h1 id="hi">Good day</h1><p id="nx" class="word"></p></div>
  <form id="quick"><textarea id="q" rows="1" aria-label="Type your day in one sentence" placeholder="Type your day"></textarea><button type="button" id="mic" hidden aria-label="Speak your day" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/></svg></button><button class="go" id="qgo">Add</button></form>
  <div id="pre" aria-live="polite"></div>
- <div class="nudge yel" id="tip" hidden><p>Add this to your home screen so it opens like an app and keeps your data.</p><div class="row"><button data-go="setup">Show me how</button><button class="bare" id="tipx">Hide</button></div></div>
+ <div class="nudge yel" id="tip" hidden><p>Add this to your home screen so it opens like an app and keeps your data.</p><div class="row"><button id="how">Show me how</button><button class="bare" id="tipx">Hide</button></div></div>
  <div class="today"><div><div id="p-nudge"></div>
    <div id="moves"><span class="roll disp num" id="roll" aria-hidden="true"></span><div><p id="mvt" aria-live="polite"></p><div id="stubs" aria-hidden="true"></div></div></div>
    <div class="panel" id="p-tasks"></div></div>
@@ -83,10 +84,13 @@
   <label>Picture<select id="s-sky" data-set="sky"><option value="auto">Follows the time of day</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
   <label class="check"><input type="checkbox" id="s-snow"> Snow from December to February</label>
  </div>
- <div class="panel setup"><h2>Use it like an app</h2><button id="inst" hidden>Install planner</button><p class="soft"><b>iPhone:</b> open this page in Safari, tap Share, then Add to Home Screen. Do this before you add your plans, because the home screen app keeps its own data.</p><p class="soft"><b>Android or laptop:</b> open the browser menu and choose Install or Add to Home screen.</p></div>
+ <div class="panel setup"><h2>Use it like an app</h2><button id="inst" hidden>Install planner</button><button id="how2">Show me how</button><p class="soft">Do this before you add your plans, because the home screen app on iPhone keeps its own data. Already added some? Make a link below, then paste it into the box in the home screen app.</p></div>
+ <div class="panel setup"><h2>Alerts on your phone</h2><p class="soft">Your calendar app can alert you even when the planner is closed. Give a task a time and a button to send it to your calendar shows up on Today. If you change a task later, send it again.</p>
+  <label>Alert me<select id="s-lead" data-set="lead"><option value="0">At the start time</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option></select></label>
+  <div class="row"><button id="calall">Send all timed tasks again</button></div></div>
  <div class="panel setup"><h2>Your data</h2><p class="soft">Everything stays on this device. Nothing is uploaded, and your phone and laptop do not update each other on their own. To move your planner, make a link here and open it on the other device. Anyone with that link can read what is in it.</p>
  <div class="row"><button id="blink">Link for another device</button><button id="bdown">Download backup</button><button id="bfile">Open backup file</button><input type="file" id="bf" accept=".json,application/json,text/plain" hidden></div>
- <label>Or paste a backup<textarea id="bk" rows="2"></textarea></label><div class="row"><button id="brest">Restore pasted backup</button></div></div>
+ <label>Or paste a backup or a link from your other device<textarea id="bk" rows="2"></textarea></label><div class="row"><button id="brest">Bring it in</button></div></div>
 </section>
 </main>
 
@@ -166,11 +170,11 @@ const mins=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
 
 /* ---------- storage: account database when published, this browser otherwise ---------- */
 let docs={};
-const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{}};
+const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',lead:10,cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{}};
 // Anything read from storage, a backup or a link is reshaped here before the page uses it.
 const okDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).slice(0,n):'',num=(x,d)=>x!==null&&x!==''&&isFinite(x)?+x:d,cid=x=>str(x,40).replace(/[^\w-]/g,'')||uid(),arr=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[],flags=x=>Object.fromEntries(Object.keys(x&&typeof x==='object'?x:{}).filter(i=>/^[\w-]+$/.test(i)&&x[i]).map(i=>[i,true]));
 const task=t=>({id:cid(t.id),title:str(t.title,140)||'Task',time:num(t.time,null),dur:num(t.dur,null),done:!!t.done,...(t.goal?{goal:cid(t.goal)}:{})});
-function clean(id,d){return id==='meta'?{name:str(d.name,30),page:['light','dark'].includes(d.page)?d.page:'auto',pact:{buddy:str(d.pact?.buddy,40),stake:str(d.pact?.stake,100),day:[0,1,2,3,4,5,6].includes(d.pact?.day)?d.pact.day:0,since:okDay(d.pact?.since)?d.pact.since:''},checks:arr(d.checks).filter(c=>okDay(c.week)).slice(-80).map(c=>({week:c.week,kept:!!c.kept,block:str(c.block,500),next:str(c.next,500)})),sky:['dawn','day','dusk','night'].includes(d.sky)?d.sky:'auto',snow:d.snow!==false,wt:d.wt==='kg'?'kg':'lb',counts:arr(d.counts).filter(c=>okDay(c.date)).map(c=>({id:cid(c.id),title:str(c.title,60),date:c.date})),
+function clean(id,d){return id==='meta'?{name:str(d.name,30),page:['light','dark'].includes(d.page)?d.page:'auto',pact:{buddy:str(d.pact?.buddy,40),stake:str(d.pact?.stake,100),day:[0,1,2,3,4,5,6].includes(d.pact?.day)?d.pact.day:0,since:okDay(d.pact?.since)?d.pact.since:''},checks:arr(d.checks).filter(c=>okDay(c.week)).slice(-80).map(c=>({week:c.week,kept:!!c.kept,block:str(c.block,500),next:str(c.next,500)})),sky:['dawn','day','dusk','night'].includes(d.sky)?d.sky:'auto',snow:d.snow!==false,wt:d.wt==='kg'?'kg':'lb',lead:[0,5,10,30,60].includes(+(d.lead??10))?+(d.lead??10):10,counts:arr(d.counts).filter(c=>okDay(c.date)).map(c=>({id:cid(c.id),title:str(c.title,60),date:c.date})),
     books:arr(d.books).map(b=>({id:cid(b.id),title:str(b.title,120)||'Book',author:str(b.author,80),pages:Math.max(1,num(b.pages,1)),at:num(b.at,0),done:okDay(b.done)?b.done:'',note:str(b.note,4000)})),
     ...(Array.isArray(d.cats)&&d.cats.length?{cats:arr(d.cats).map(c=>({id:cid(c.id),name:str(c.name,30)||'Other',limit:num(c.limit,0)}))}:{}),
     habits:arr(d.habits).map(h=>({id:cid(h.id),name:str(h.name,60)})),goals:arr(d.goals).map(g=>({id:cid(g.id),title:str(g.title,80),target:num(g.target,1)||1,unit:str(g.unit,20),step:num(g.step,1)||1,done:num(g.done,0),due:okDay(g.due)?g.due:'',start:okDay(g.start)?g.start:'2026-12-28'})),
@@ -277,6 +281,7 @@ function openWeek(m){const p=m.pact;if(!p.since||!m.goals.length)return'';const 
 function nudge(k,m){let h='';const w=openWeek(m);
   if(w)h=`<div class="nudge yel"><p><b>Your weekly check-in is due.</b><br>${fmt(w,{month:'short',day:'numeric'})} to ${fmt(plus(w,6),{month:'short',day:'numeric'})}</p><button class="go" data-checkin="${w}" id="nck">Check in</button></div>`;
   else{const g=m.goals.map(g=>[g,ask1(g,mon(k))]).find(([g,x])=>x.need>x.did&&!tasksOf(k).some(t=>t.goal===g.id));if(g){const lf=7-((from(k).getDay()+6)%7);h=`<div class="nudge yel"><p><b>${esc(g[0].title)}</b><br>${rnd(g[1].need-g[1].did)}${esc(unit(g[0]))||' step'} to go, ${days(lf)} left this week</p><button class="go" data-put="${esc(g[0].id)}" id="nput">Put it on today</button></div>`}}
+  if(!h&&allDays().length>=14&&(ls.get('pl-bk')||'')<=k)h='<div class="nudge yel"><p><b>Save a backup?</b><br>Your planner lives only on this device.</p><div class="row"><button class="go" id="nbk">Back up</button><button class="bare" id="nbl">Later</button></div></div>';
   put('p-nudge',h)}
 const IDEAS={School:[['Go to office hours',25,'visits',1],['Start homework early',40,'assignments',1],['Study without my phone',150,'hours',1]],Career:[['Apply to internships',40,'applications',1],['Finish side projects',3,'projects',1],['Solve coding problems',150,'problems',1],['Read research papers',20,'papers',1]],Body:[['Work out',150,'sessions',1],['Sleep 8 hours',250,'nights',1],['Run',200,'miles',2]],Life:[['Read books',12,'books',1],['Save money',1000,'dollars',25],['Call home',50,'calls',1],['Hike somewhere new',8,'hikes',1]]};
 function weekText(w){const m=meta(),W=Array.from({length:7},(_,i)=>plus(w,i)),t=W.flatMap(tasksOf),G=m.goals.map(g=>[g,ask1(g,w)]),miss=G.filter(([,x])=>x.did<x.need),gy=W.filter(x=>day(x).gym.length).length;
@@ -285,8 +290,21 @@ async function sendWeek(w){const t=weekText(w);if(navigator.share){try{await nav
 function checkIn(w){const m=meta(),G=m.goals.map(g=>[g,ask1(g,w)]).filter(([,x])=>x.need||x.did),kept=G.every(([,x])=>x.did>=x.need),old=m.checks.find(c=>c.week===w)||{};
   ask(`<h2>${fmt(w,{month:'short',day:'numeric'})} to ${fmt(plus(w,6),{month:'short',day:'numeric'})}</h2><div>${G.map(([g,x])=>`<div class="log"><span>${esc(g.title)}</span><span class="word ${x.did<x.need?'late':''}">${rnd(x.did)} of ${rnd(x.need)}, ${x.did<x.need?'missed':'kept'}</span></div>`).join('')||'<p class="soft">No goal asked for anything this week.</p>'}</div>${!kept&&m.pact.stake?`<p class="word late">You said you would: ${esc(m.pact.stake)}</p>`:''}<label>What got in the way?<textarea id="f1" rows="2" maxlength="500">${esc(old.block)}</textarea></label><label>What will you do differently next week?<textarea id="f2" rows="2" maxlength="500">${esc(old.next)}</textarea></label>`,()=>{const c={week:w,kept,block:$('f1').value.trim(),next:$('f2').value.trim()};change('meta',m=>{m.checks=m.checks.filter(x=>x.week!==w).concat(c).sort((a,b)=>a.week<b.week?-1:1)});toast(kept?'Week kept':'Checked in. New week, clean page.')});$('f1').focus()}
 function pactDlg(){const p=meta().pact;ask(`<h2>Make it a promise</h2><label>Who keeps you honest?<input id="f1" maxlength="40" placeholder="A friend, a roommate, a sibling" value="${esc(p.buddy)}"></label><label>If I miss a week, I will<input id="f2" maxlength="100" placeholder="buy them lunch" value="${esc(p.stake)}"></label><label>Check in every<select id="f3">${[1,2,3,4,5,6,0].map(n=>`<option value="${n}" ${n===p.day?'selected':''}>${DAYN[n]}</option>`).join('')}</select></label>`,()=>{const v={buddy:$('f1').value.trim(),stake:$('f2').value.trim(),day:+$('f3').value,since:p.since||TK()};change('meta',m=>{m.pact=v})})}
-function remind(){const p=meta().pact;let x=TK();while(from(x).getDay()!==p.day)x=plus(x,1);const s=x.replace(/-/g,''),t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//planner-2027//EN','BEGIN:VEVENT','UID:checkin@planner-2027','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),`DTSTART:${s}T190000`,`DTEND:${s}T191000`,'RRULE:FREQ=WEEKLY','SUMMARY:Planner check-in','DESCRIPTION:Check in on your goals and send your week.','URL:'+location.href.split('#')[0],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Planner check-in','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='planner check-in.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Open the file to add it to your calendar')}
+/* ---------- calendar files: the phone's own calendar does the alerting ---------- */
+const icsT=x=>String(x).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),stampD=k=>k.replace(/-/g,''),stampT=(k,m)=>stampD(plus(k,Math.floor(m/1440)))+'T'+pad(Math.floor(m%1440/60))+pad(m%60)+'00';
+const fold=l=>{const c=[...l],o=[];while(c.length)o.push(c.splice(0,60).join(''));return o.join('\r\n ')};
+function handOver(name,type,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function calendar(name,evs){const now=new Date(),st=now.toISOString().replace(/[-:]|\.\d+/g,'');
+  handOver(name,'text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//planner-2027//EN',...evs.flatMap(e=>['BEGIN:VEVENT',`UID:${e.id}@planner-2027`,'DTSTAMP:'+st,'SEQUENCE:'+Math.floor(now/6e4-29e6),'DTSTART:'+stampT(e.k,e.time),'DTEND:'+stampT(e.k,e.time+(e.dur||30)),...(e.days?[`RRULE:FREQ=WEEKLY;BYDAY=${e.days.map(n=>['SU','MO','TU','WE','TH','FR','SA'][n]).join(',')}${e.until?`;UNTIL=${stampD(e.until)}T235959`:''}`]:[]),...(e.skip||[]).map(k=>'EXDATE:'+stampT(k,e.time)),'SUMMARY:'+icsT(e.title),...(e.note?['DESCRIPTION:'+icsT(e.note)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsT(e.title),`TRIGGER:${e.lead?'-':''}PT${e.lead||0}M`,'END:VALARM','END:VEVENT']),'END:VCALENDAR',''].map(fold).join('\r\n'))}
+function remind(){const p=meta().pact;let x=TK();while(from(x).getDay()!==p.day)x=plus(x,1);calendar('planner check-in.ics',[{id:'checkin',title:'Planner check-in',note:'Check in on your goals and send your week. '+location.href.split(/[?#]/)[0],k:x,time:1140,dur:10,days:[p.day]}]);toast('Open the file to add it to your calendar')}
+// Every timed task still ahead. sig changes when the event would, so only new or edited ones are offered again.
+function timed(){const k=TK(),now=new Date().getHours()*60+new Date().getMinutes(),m=meta(),o=[];
+  for(const x of allDays())if(x>=k)for(const t of day(x).tasks)if(!t.done&&t.time!=null&&(x>k||t.time>now))o.push({id:t.id,title:t.title,k:x,time:t.time,dur:t.dur});
+  for(const t of m.repeats)if(t.time!=null&&t.days.length){let x=t.from>k?t.from:k,skip=allDays().filter(y=>y>=x&&day(y).skip[t.id]);while(!t.days.includes(from(x).getDay()))x=plus(x,1);if(!t.until||x<=t.until)o.push({id:t.id,title:t.title,k:x,time:t.time,dur:t.dur,days:t.days,until:t.until,skip})}
+  return o.map(e=>({...e,lead:m.lead,sig:JSON.stringify([e.title,e.days?0:e.k,e.time,e.dur,e.days,e.until,e.skip])}))}
+const unsent=()=>{const c=ls.get('pl-cal')||{};return timed().filter(e=>c[e.id]!==e.sig)};
+function toCalendar(L){if(!L.length){toast('No timed tasks ahead');return}const old=ls.get('pl-cal')||{},live=timed().map(e=>e.id),c=Object.fromEntries(Object.entries(old).filter(e=>live.includes(e[0])));L.forEach(e=>{c[e.id]=e.sig});
+  calendar('planner tasks.ics',L);ls.set('pl-cal',c);draw();toast('Open the file, then add to your calendar',()=>{ls.set('pl-cal',old);draw()})}
 function more(now,k,d,m){
   if(view==='today'){
     put('garden',m.habits.map((x,i)=>flower(x,i,!!d.habits[x.id],streak(x.id))).join(''));
@@ -361,10 +379,10 @@ function draw(){
   if(view==='today'){
     const nx=m.counts.filter(c=>c.date>=k).sort((a,b)=>a.date<b.date?-1:1)[0],nd=nx&&Math.round((from(nx.date)-from(k))/864e5);$('nx').textContent=nx?`${nx.title} ${nd?'in '+days(nd):'is today'}`:'';$('wd').textContent=DAYN[now.getDay()];$('dn').textContent=now.getDate();$('my').textContent=now.toLocaleDateString('en-US',{month:'long',year:'numeric'});
     $('hi').textContent=(h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':'Good evening')+(m.name?', '+m.name:'');
-    const L=order(tasksOf(k)),nm=h*60+now.getMinutes(),od=overdue();let put1=!L.some(t=>t.time!=null),rows='';
+    const L=order(tasksOf(k)),nm=h*60+now.getMinutes(),od=overdue(),un=unsent().length;let put1=!L.some(t=>t.time!=null),rows='';
     const line=`<div class="now"><span class="num" style="order:0">Now</span><span class="num">${clock(nm)}</span></div>`;
     L.forEach(t=>{if(!put1&&(t.time==null||t.time>=nm)){rows+=line;put1=true}rows+=taskRow(t,k)});if(!put1)rows+=line;
-    put('p-tasks',`<div class="row sp"><h2>Today</h2><span class="soft small">${L.length?L.filter(t=>t.done).length+' of '+L.length+' done':''}</span></div>${rows||'<p class="soft" style="margin:8px 0">Nothing planned. Try typing: gym at 8, call Mike at 6:30 and send proposal.</p>'}<div class="row"><button class="bare" id="addt" data-newtask="${k}">+ Add one</button>${od.length?`<button id="carry">Bring ${od.length} unfinished to today</button>`:''}</div>`);
+    put('p-tasks',`<div class="row sp"><h2>Today</h2><span class="soft small">${L.length?L.filter(t=>t.done).length+' of '+L.length+' done':''}</span></div>${rows||'<p class="soft" style="margin:8px 0">Nothing planned. Try typing: gym at 8, call Mike at 6:30 and send proposal.</p>'}<div class="row"><button class="bare" id="addt" data-newtask="${k}">+ Add one</button>${od.length?`<button id="carry">Bring ${od.length} unfinished to today</button>`:''}${un?`<button id="cal">Alert me for ${un===1?'1 timed task':un+' timed tasks'}</button>`:''}</div>`);
     moves(tasksOf(k),m.habits.map(x=>!!d.habits[x.id]));nudge(k,m);
     put('p-habits',`<div class="row sp"><h2>Habits</h2><span class="soft small">${m.habits.length?m.habits.filter(x=>d.habits[x.id]).length+' of '+m.habits.length:''}</span></div>`+(m.habits.map(x=>`<div class="task"><button class="tick" id="h-${esc(x.id)}" data-hab="${esc(x.id)}" data-k="${k}" aria-pressed="${!!d.habits[x.id]}" aria-label="${esc(x.name)}"><i></i></button><span class="name">${esc(x.name)}</span><time>${streak(x.id)?days(streak(x.id)):''}</time></div>`).join('')||`<p class="soft" style="margin:8px 0">Pick a few things to do every day.</p><button data-go="habits" id="gohab">Set up habits</button>`));
     const fm=d.focus.reduce((a,x)=>a+x.min,0);
@@ -404,7 +422,7 @@ function draw(){
   }
 }
 const page=()=>{const p=meta().page;p==='auto'?delete document.documentElement.dataset.page:document.documentElement.dataset.page=p};
-function fillInputs(){page();const m=meta(),set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};set('jt',day(jk).journal);set('s-name',m.name);set('s-page',m.page);set('s-sky',m.sky);set('s-wt',m.wt);set('sl',day(TK()).sleep||0);$('s-snow').checked=m.snow;$('snd').checked=!!ls.get('pl-snd')}
+function fillInputs(){page();const m=meta(),set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};set('jt',day(jk).journal);set('s-name',m.name);set('s-page',m.page);set('s-sky',m.sky);set('s-wt',m.wt);set('s-lead',m.lead);set('sl',day(TK()).sleep||0);$('s-snow').checked=m.snow;$('snd').checked=!!ls.get('pl-snd')}
 
 /* ---------- toast, dialogs ---------- */
 let tt;function toast(t,undo){const e=$('toast');e.innerHTML=`<span>${esc(t)}</span>`+(undo?'<button>Undo</button>':'<span style="width:8px"></span>');if(undo)e.lastChild.onclick=()=>{undo();e.hidden=true};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?7000:3500)}
@@ -477,22 +495,30 @@ $('s-snow').addEventListener('change',e=>{const v=e.target.checked;change('meta'
 function bring(b){const got=cleanAll(b&&b.docs),ids=Object.keys(got);if(!ids.length){toast("That isn't a planner backup");return}
   const old=docs;docs={...docs,...got};save();$('bk').value='';jk=TK();fillInputs();draw();flurry();toast('Your planner is in',()=>{docs=old;save();fillInputs();draw()})}
 const pack=()=>JSON.stringify({planner:1,docs}),unpack=t=>{try{return JSON.parse(t)}catch(e){return null}};
-$('brest').onclick=()=>bring(unpack($('bk').value));
+$('brest').onclick=async()=>{const v=$('bk').value.trim(),m=v.match(/#move=([\w-]+)/);bring(m?await unlink(m[1]):unpack(v))};
 $('bfile').onclick=()=>$('bf').click();$('bf').onchange=async e=>{const f=e.target.files[0];if(f)bring(unpack(await f.text()));e.target.value=''};
-$('bdown').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pack()],{type:'application/json'}));a.download='planner backup '+TK()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+// On a phone the share sheet can save straight to Files or a cloud drive.
+async function backup(){const n='planner backup '+TK()+'.json',f=new File([pack()],n,{type:'application/json'}),ok=()=>{ls.set('pl-bk',plus(TK(),30));draw()};
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});ok();return}catch(e){if(e.name==='AbortError')return}
+  handOver(n,'application/json',pack());ok()}
+$('bdown').onclick=backup;
 const pipe=(u8,S)=>new Response(new Blob([u8]).stream().pipeThrough(S)).arrayBuffer().then(b=>new Uint8Array(b));
-$('blink').onclick=async()=>{let u;try{const z=await pipe(new TextEncoder().encode(pack()),new CompressionStream('gzip'));let b='';z.forEach(c=>b+=String.fromCharCode(c));u=location.href.split('#')[0]+'#move='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){toast('Use Download backup in this browser');return}
+$('blink').onclick=async()=>{let u;try{const z=await pipe(new TextEncoder().encode(pack()),new CompressionStream('gzip'));let b='';z.forEach(c=>b+=String.fromCharCode(c));u=location.href.split(/[?#]/)[0]+'#move='+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){toast('Use Download backup in this browser');return}
   if(u.length>30000){toast('Too much for a link now. Use Download backup.');return}
   ask(`<h2>Open this on your other device</h2><p class="soft">Send it to yourself. It holds a copy of your planner as it is right now.</p><textarea id="f1" rows="3" readonly>${esc(u)}</textarea><div class="row"><button type="button" id="cp">Copy link</button>${navigator.share?'<button type="button" id="sh">Share</button>':''}</div>`,()=>{});
   $('df').lastElementChild.innerHTML='<button class="go" type="submit">Done</button>';
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('cp').textContent='Copied'}catch(e){$('f1').select()}};if($('sh'))$('sh').onclick=()=>navigator.share({url:u}).catch(()=>{})};
+const unlink=async x=>{try{const s=atob(x.replace(/-/g,'+').replace(/_/g,'/'));return unpack(new TextDecoder().decode(await pipe(Uint8Array.from(s,c=>c.charCodeAt(0)),new DecompressionStream('gzip'))))}catch(e){return null}};
 async function arrive(){const m=location.hash.match(/^#move=([\w-]+)$/);if(!m)return false;history.replaceState(null,'',location.pathname+'#today');
-  let b;try{const s=atob(m[1].replace(/-/g,'+').replace(/_/g,'/'));b=unpack(new TextDecoder().decode(await pipe(Uint8Array.from(s,c=>c.charCodeAt(0)),new DecompressionStream('gzip'))))}catch(e){}
+  const b=await unlink(m[1]);
   const n=Object.keys(cleanAll(b&&b.docs)).length;if(!n){toast('That link is incomplete. Make a new one.');return true}
   ask(`<h2>Bring in your planner?</h2><p>This link holds a planner with ${days(n-(b.docs.meta?1:0))} of entries. If a day is on both devices, the version in the link replaces the one here, along with habits, goals and repeating tasks.</p>`,()=>bring(b));$('df').querySelector('[type=submit]').textContent='Bring it in';return true}
 
 /* ---------- app: install, offline, snow ---------- */
-let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=async()=>{ev.prompt();await ev.userChoice;$('inst').hidden=true};
+function howTo(){if(ev){$('inst').onclick();return}
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua),S=ios?['Open this page in Safari.','Tap the Share button, a square with an arrow. If you do not see it, tap ••• first.','Scroll down and tap Add to Home Screen, then Add.','Open Planner from your home screen and use it there from now on.']:and?['Open this page in Chrome.','Tap ⋮ at the top right.','Tap Add to Home screen, then Install.']:['On your phone, open '+location.host+location.pathname,'Tap Show me how there for the steps.','On this computer, use Install in the address bar or browser menu.'];
+  ask(`<h2>Add Planner to your ${ios||and?'home screen':'phone'}</h2><ol class="steps">${S.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`,()=>{});$('df').lastElementChild.innerHTML='<button class="go" type="submit">Got it</button>'}
+let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=async()=>{ev.prompt();await ev.userChoice;ev=null;$('inst').hidden=true};
 $('tip').hidden=matchMedia('(display-mode:standalone)').matches||navigator.standalone||!!ls.get('pl-tip');$('tipx').onclick=()=>{ls.set('pl-tip',1);$('tip').hidden=true};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
@@ -540,11 +566,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='tg')start(len);
   else if(b.id==='tp'){if(T.left!=null){T.end=Date.now()+T.left;T.left=null}else T.left=leftMs();keep();draw()}
   else if(b.id==='tf')finish();else if(b.id==='ts'){T=null;keep();draw()}
+  else if(b.id==='cal')toCalendar(unsent());else if(b.id==='calall')toCalendar(timed());
+  else if(b.id==='how'||b.id==='how2')howTo();else if(b.id==='nbk')backup();else if(b.id==='nbl'){ls.set('pl-bk',plus(TK(),7));draw()}
   else if(b.id==='carry'){const o=overdue();o.forEach(([k])=>change('d-'+k,d=>{d.tasks=d.tasks.filter(t=>t.done)}));change('d-'+TK(),d=>{o.forEach(([,t])=>d.tasks.push({...t}))});
     toast('Moved to today',()=>{const ids=o.map(x=>x[1].id);change('d-'+TK(),d=>{d.tasks=d.tasks.filter(t=>!ids.includes(t.id))});o.forEach(([k,t])=>change('d-'+k,d=>{d.tasks.push(t)}))})}
 });
 
+// Phones keep the app open for days, so move to the new day when it wakes up.
+let today0=TK();const wake=()=>{if(document.hidden)return;const k=TK();if(k!==today0){if(jk===today0)jk=k;today0=k;fillInputs()}draw()};
+addEventListener('visibilitychange',wake);setInterval(()=>TK()!==today0&&wake(),20000);
 $('fl').value=(T&&T.label)||'';const moving=/^#move=/.test(location.hash);go(moving?'today':location.hash.slice(1));preview();flurry();if(moving)arrive();
+// Shared text and the app icon's shortcuts land in the writing line. Nothing is saved until you press Add.
+const qs=new URLSearchParams(location.search);if(qs.size||location.search){const x=[qs.get('title'),qs.get('text')].filter(Boolean).join(' ').slice(0,1000);history.replaceState(null,'',location.pathname+location.hash);if(x||qs.has('add')){go('today');$('q').value=x;preview();$('q').focus()}}
 }
 </script>
 </body></html>
