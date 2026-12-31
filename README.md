@@ -2,7 +2,9 @@
 
 A daily planner that runs in the browser. Type your day in one sentence and it turns into a timed list. It also tracks habits, goals, focus time, workouts, sleep, books, spending and a journal.
 
-There is no server and no build step. Everything is in `index.html` and `style.css`, and your data stays in your own browser.
+Finishing things feeds a fire. Clear a whole day and you earn that date's stone for your mantel.
+
+There is no server and no build step. `index.html` is the app, `style.css` holds the colors and layout, `motion.js` holds the animations and `art.js` draws the lake, the fire and the stones. Your data stays in your own browser.
 
 To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 

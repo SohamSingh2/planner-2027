@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 planner</title>
 <meta name="description" content="Type your day in one sentence. Track tasks, habits, goals, focus, workouts, sleep, books, spending and a journal. Works offline and keeps your data on your device.">
-<meta name="theme-color" content="#fdfdfa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#16245a" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#e6f0ec" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#12282b" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Planner">
@@ -22,7 +22,7 @@
  <div id="pre" aria-live="polite"></div>
  <div class="nudge yel" id="tip" hidden><p>Add this to your home screen so it opens like an app and keeps your data.</p><div class="row"><button id="how">Show me how</button><button class="bare" id="tipx">Hide</button></div></div>
  <div class="today"><div><div id="p-nudge"></div>
-   <div id="moves"><span class="roll disp num" id="roll" aria-hidden="true"></span><div><p id="mvt" aria-live="polite"></p><div id="stubs" aria-hidden="true"></div></div></div>
+   <div id="hearth" class="slab"><div><div id="moves"><span class="big" id="roll" aria-hidden="true">0</span><p id="mvt" aria-live="polite"></p></div><div id="stubs" aria-hidden="true"></div></div><div id="fire"></div><div id="p-lv"></div></div>
    <div class="panel" id="p-tasks"></div></div>
   <div class="side"><div class="panel" id="p-habits"></div><div class="slab" id="p-focus"></div></div></div>
  <div class="dash"><div class="panel" id="p-feel"></div><div class="panel" id="p-read"></div><div class="panel" id="p-spent"></div></div>
@@ -49,16 +49,16 @@
 <section class="view" id="v-focus">
  <div class="head"><h1>Focus</h1></div>
  <div class="foc"><div class="slab timer">
-  <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--tint)" stroke-width="13"/><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="var(--sun)" stroke-width="13" stroke-dasharray="578" stroke-dashoffset="0"/></svg><div><span id="clock" class="num">25:00</span><span id="cl" class="soft small">Ready</span></div></div>
-  <div id="p-tset" class="row center"></div>
+  <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--tint)" stroke-width="13"/><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="url(#emb)" stroke-linecap="round" stroke-width="13" stroke-dasharray="578" stroke-dashoffset="0"/><defs><linearGradient id="emb"><stop stop-color="#ffcf80"/><stop offset=".55" stop-color="#f4765a"/><stop offset="1" stop-color="#e0679a"/></linearGradient></defs></svg><div><span id="clock" class="num">25:00</span><span id="cl" class="soft small">Ready</span></div></div>
+  <div id="p-tset" class="row center seg"></div>
   <input id="fl" aria-label="What are you working on?" placeholder="What are you working on?" maxlength="80" list="fopts" style="max-width:380px"><datalist id="fopts"></datalist>
   <div id="p-tctl" class="row center"></div>
-  <label class="check"><input type="checkbox" id="snd"> Soft sound when time is up</label>
+  <label class="check"><input type="checkbox" role="switch" id="snd"> Soft sound when time is up</label>
  </div><div class="panel" id="p-flog"></div></div>
 </section>
 <section class="view" id="v-journal">
  <div class="head"><h1 id="jd">Journal</h1><div class="row"><button id="jprev" data-jd="-1" aria-label="Previous day">←</button><button id="jnow" data-jd="0">Today</button><button id="jnext" data-jd="1" aria-label="Next day">→</button></div></div>
- <div class="jr"><div class="panel"><div class="row sp"><h2 id="jprompt"></h2></div><textarea id="jt" aria-label="Journal entry" placeholder="Start anywhere."></textarea><p class="soft small" style="margin:6px 0">How was the day?</p><div class="row" id="p-mood"></div></div>
+ <div class="jr"><div class="panel"><div class="row sp"><h2 id="jprompt"></h2></div><textarea id="jt" aria-label="Journal entry" placeholder="Start anywhere."></textarea><p class="soft small" style="margin:6px 0">How was the day?</p><div class="row seg" id="p-mood"></div></div>
  <div class="panel"><input type="search" id="js" aria-label="Search your journal" placeholder="Search entries"><div id="p-entries" style="margin-top:10px"></div></div></div>
 </section>
 <section class="view" id="v-body"><div class="head"><h1>Body</h1></div>
@@ -72,7 +72,7 @@
  <div class="cols"><div class="yel"><div id="p-msum"></div><form id="mf" class="f3"><label>Amount ($)<input id="ma" type="number" min="0.01" step="0.01" required inputmode="decimal"></label><label>Category<select id="mc"></select></label><label class="w">What for<input id="mw" maxlength="80" placeholder="Lunch"></label><button class="go w">Add expense</button></form></div>
  <div class="panel"><div class="row sp"><h2>Budget</h2><button class="bare" data-cat="">+ Category</button></div><div id="p-cats"></div></div><div class="panel full" id="p-exp"></div></div></section>
 <section class="view" id="v-grow"><div class="head"><h1>Grow</h1></div>
- <div class="cols"><div class="panel" id="tree"></div><div class="panel" id="p-bal"></div>
+ <div class="cols"><div class="panel" id="p-mantel"></div><div class="panel" id="p-keeps"></div><div class="panel" id="tree"></div><div class="panel" id="p-bal"></div>
  <div class="slab full" style="text-align:center"><h2>Breathe</h2><div id="orb"><span id="ot">Ready</span></div><div class="row center" id="p-br"></div></div></div></section>
 <section class="view" id="v-more"><div class="head"><h1>More</h1></div><div class="tiles" id="p-more"></div></section>
 <section class="view" id="v-setup">
@@ -82,7 +82,7 @@
   <label>Page color<select id="s-page" data-set="page"><option value="auto">Match my device</option><option value="light">White paper</option><option value="dark">Blue paper</option></select></label>
   <label>Gym weight unit<select id="s-wt" data-set="wt"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></label>
   <label>Picture<select id="s-sky" data-set="sky"><option value="auto">Follows the time of day</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
-  <label class="check"><input type="checkbox" id="s-snow"> Snow from December to February</label>
+  <label class="check"><input type="checkbox" role="switch" id="s-snow"> Snow from December to February</label>
  </div>
  <div class="panel setup"><h2>Use it like an app</h2><button id="inst" hidden>Install planner</button><button id="how2">Show me how</button><p class="soft">Do this before you add your plans, because the home screen app on iPhone keeps its own data. Already added some? Make a link below, then paste it into the box in the home screen app.</p></div>
  <div class="panel setup"><h2>Alerts on your phone</h2><p class="soft">Your calendar app can alert you even when the planner is closed. Give a task a time and a button to send it to your calendar shows up on Today. If you change a task later, send it again.</p>
@@ -94,9 +94,10 @@
 </section>
 </main>
 
-<dialog id="dlg"><form id="df"></form></dialog>
+<dialog id="win" aria-labelledby="wt"></dialog><dialog id="dlg"><form id="df"></form></dialog>
 <div id="toast" role="status" hidden></div><div id="sync" role="status" hidden></div>
 
+<script src="motion.js"></script><script src="art.js"></script>
 <script id="parser">
 // Turns "gym at 8, call Mike at 6:30 and send proposal" into tasks.
 const pad=n=>String(n).padStart(2,'0');
@@ -170,7 +171,7 @@ const mins=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
 
 /* ---------- storage: account database when published, this browser otherwise ---------- */
 let docs={};
-const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',lead:10,cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{}};
+const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',lead:10,cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{},stone:false};
 // Anything read from storage, a backup or a link is reshaped here before the page uses it.
 const okDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).slice(0,n):'',num=(x,d)=>x!==null&&x!==''&&isFinite(x)?+x:d,cid=x=>str(x,40).replace(/[^\w-]/g,'')||uid(),arr=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[],flags=x=>Object.fromEntries(Object.keys(x&&typeof x==='object'?x:{}).filter(i=>/^[\w-]+$/.test(i)&&x[i]).map(i=>[i,true]));
 const task=t=>({id:cid(t.id),title:str(t.title,140)||'Task',time:num(t.time,null),dur:num(t.dur,null),done:!!t.done,...(t.goal?{goal:cid(t.goal)}:{})});
@@ -179,7 +180,7 @@ function clean(id,d){return id==='meta'?{name:str(d.name,30),page:['light','dark
     ...(Array.isArray(d.cats)&&d.cats.length?{cats:arr(d.cats).map(c=>({id:cid(c.id),name:str(c.name,30)||'Other',limit:num(c.limit,0)}))}:{}),
     habits:arr(d.habits).map(h=>({id:cid(h.id),name:str(h.name,60)})),goals:arr(d.goals).map(g=>({id:cid(g.id),title:str(g.title,80),target:num(g.target,1)||1,unit:str(g.unit,20),step:num(g.step,1)||1,done:num(g.done,0),due:okDay(g.due)?g.due:'',start:okDay(g.start)?g.start:'2026-12-28'})),
     repeats:arr(d.repeats).map(t=>({...task(t),days:(Array.isArray(t.days)?t.days:[]).map(Number).filter(n=>n>=0&&n<7),from:okDay(t.from)?t.from:TK(),until:okDay(t.until)?t.until:''}))}
-  :{sleep:num(d.sleep,0),pages:num(d.pages,0),gym:arr(d.gym).map(g=>({id:cid(g.id),ex:str(g.ex,60)||'Exercise',w:num(g.w,0),r:num(g.r,0)})),spend:arr(d.spend).map(x=>({id:cid(x.id),amt:num(x.amt,0),cat:cid(x.cat),what:str(x.what,80)})),tasks:arr(d.tasks).map(task),goals:Object.fromEntries(Object.entries(d.goals&&typeof d.goals==='object'?d.goals:{}).filter(e=>/^[\w-]+$/.test(e[0])&&isFinite(e[1])).map(e=>[e[0],+e[1]])),habits:flags(d.habits),journal:str(d.journal,60000),mood:str(d.mood,12),focus:arr(d.focus).map(f=>({id:cid(f.id),label:str(f.label,140),min:num(f.min,0)})),rdone:flags(d.rdone),skip:flags(d.skip)}}
+  :{sleep:num(d.sleep,0),pages:num(d.pages,0),gym:arr(d.gym).map(g=>({id:cid(g.id),ex:str(g.ex,60)||'Exercise',w:num(g.w,0),r:num(g.r,0)})),spend:arr(d.spend).map(x=>({id:cid(x.id),amt:num(x.amt,0),cat:cid(x.cat),what:str(x.what,80)})),tasks:arr(d.tasks).map(task),goals:Object.fromEntries(Object.entries(d.goals&&typeof d.goals==='object'?d.goals:{}).filter(e=>/^[\w-]+$/.test(e[0])&&isFinite(e[1])).map(e=>[e[0],+e[1]])),habits:flags(d.habits),journal:str(d.journal,60000),mood:str(d.mood,12),focus:arr(d.focus).map(f=>({id:cid(f.id),label:str(f.label,140),min:num(f.min,0)})),rdone:flags(d.rdone),skip:flags(d.skip),stone:!!d.stone}}
 function cleanAll(x){const o={};if(x&&typeof x==='object')for(const i of Object.keys(x))if(/^(meta|d-\d{4}-\d\d-\d\d)$/.test(i)&&x[i]&&typeof x[i]==='object')o[i]=clean(i,x[i]);return o}
 const doc=id=>({...blank(id),...docs[id]}),day=k=>doc('d-'+k),meta=()=>doc('meta');
 let saveT;
@@ -194,82 +195,72 @@ const tasksOf=k=>{const d=day(k),w=from(k).getDay();return d.tasks.concat(meta()
 /* ---------- scene ---------- */
 let phase='';
 function scene(){
-  const h=new Date().getHours()+new Date().getMinutes()/60,sky=meta().sky,p=sky!=='auto'?sky:h<5.5||h>=20?'night':h<8.5?'dawn':h<16.5?'day':'dusk',lit=p!=='day'||!!T;const thin=innerWidth<620;if(p+lit+thin===phase)return;phase=p+lit+thin;$('scene').setAttribute('viewBox',thin?'470 0 420 420':'0 0 1200 420');
-  const B='#22398a',D='#1a2c6e',M='#6f84cf',L='#b9c4ee',W='#fdfdfa',R='#ee4b3a',Y='#ffc426',n=p==='night';
-  const S={night:[B,D,Y],dawn:[Y,R,R],day:[L,W,Y],dusk:[R,'#c9331f',Y]}[p];
-  // halftone: dots shrink from the top of the sky down, like a screen print
-  let dots='';for(let j=0;j<17;j++){const q=4.6*(1-j/17);for(let x=(j%2)*6;x<1210;x+=12)dots+=`M${(x-q).toFixed(1)} ${j*10+4}a${q.toFixed(1)} ${q.toFixed(1)} 0 102 0a${q.toFixed(1)} ${q.toFixed(1)} 0 10-2 0`.replace('102 0',`10${(2*q).toFixed(1)} 0`).replace('10-2 0',`10-${(2*q).toFixed(1)} 0`)}
-  const pat=(id,c,q)=>`<pattern id="${id}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="4" cy="4" r="${q}" fill="${c}"/></pattern>`;
-  const far=n?M:p==='dusk'?B:R,farS=n?B:p==='dusk'?D:'#c9331f',mid=n?'#40549f':M;
-  let o=`<defs>${pat('h1',farS,2.900)}${pat('h2',n?D:B,2.700)}${pat('h3',M,1.900)}</defs><path fill="${S[0]}" d="M0 0h1200v420H0z"/><path d="${dots}" fill="${S[1]}"/>`;
-  o+=n?`<path transform="translate(66 -34)" d="M742 62a52 52 0 1040 78 44 44 0 01-40-78z" fill="${Y}"/>`:`<circle cx="752" cy="${p==='day'?96:168}" r="62" fill="${S[2]}"/><circle cx="757" cy="${p==='day'?92:164}" r="62" fill="none" stroke="${p==='dawn'?B:D}" stroke-width="2.500"/>`;
-  if(n)o+=[[60,60],[150,130],[330,40],[420,110],[505,58],[590,30],[660,120],[880,50],[950,120],[1040,40],[1120,100],[1175,58],[250,95],[840,140]].map((a,i)=>`<path d="M${a[0]} ${a[1]-(i%3?5:9)}l2 ${i%3?4:7} ${i%3?4:7} 2-${i%3?4:7} 2-2 ${i%3?4:7}-2-${i%3?4:7}-${i%3?4:7}-2 ${i%3?4:7}-2z" fill="${W}"/>`).join('');
-  o+=`<path d="M0 262L84 196 150 226 268 112 330 158 372 138 470 226 545 178 640 74 712 150 752 128 850 226 930 168 1000 206 1072 132 1200 236V420H0z" fill="${far}"/>
-  <path d="M268 112L330 158 372 138 470 226 400 262 352 206 318 236 290 172zM640 74L712 150 752 128 850 226 772 262 716 196 688 238 654 150zM84 196l66 30-20 30-34-22zM1072 132l128 104v40l-84-30-20-58z" fill="url(#h1)"/>
-  <path d="M271 109l-44 42 20 4 14-10 12 20 16-22 22 14 14-5zM643 71l-52 60 24 6 16-18 14 26 18-28 24 24 20 4z" fill="${W}"/>
-  <path d="M0 292L110 240 214 276 330 226 452 284 590 246 700 286 830 236 940 280 1060 238 1200 282V420H0z" fill="${mid}"/><path d="M110 240l104 36-60 34zM330 226l122 58-80 26zM830 236l110 44-76 30zM1060 238l140 44-90 26z" fill="url(#h2)"/>
-  <path d="M0 296H1200V380H0z" fill="${n?'#40549f':p==='dusk'?'#ffd0c8':p==='dawn'?'#ffe6a6':W}"/><path d="M0 296H1200V322H0z" fill="url(#h3)"/>
-  <path d="${[[40,312,120],[230,330,70],[360,308,90],[470,326,150],[560,340,60],[690,346,110],[1010,316,130],[1100,334,80],[640,312,50]].map(a=>`M${a[0]} ${a[1]}h${a[2]}`).join('')}" stroke="${n?Y:B}" stroke-width="3" stroke-linecap="round"/>`;
-  const pine=(x,y,z,c)=>`<path d="M${x} ${y-z}l${z*.15} ${z*.36}h-${z*.06}l${z*.13} ${z*.3}h-${z*.07}l${z*.15} ${z*.34}h-${z*.6}l${z*.15}-${z*.34}h-${z*.07}l${z*.13}-${z*.3}h-${z*.06}z" fill="${c}"/>`;
-  o+=`<path d="M700 334Q800 306 930 312T1200 300V352Q960 356 700 334z" fill="${D}"/>`+[[868,58],[896,84],[926,66],[960,96],[992,70],[1030,88],[1066,64],[1104,92],[1146,74],[752,40]].map(a=>pine(a[0],320,a[1],D)).join('');
-  o+=`<path d="M786 326v-30l26-20 26 20v30z" fill="${R}"/><path d="M812 276l26 20v30h-14v-36z" fill="#c9331f"/><path d="M778 298l34-28 34 28-5 6-29-23-29 23z" fill="${W}"/><path d="M797 303h13v13h-13z" fill="${lit?Y:D}"/>`+(lit?`<path d="M796 338h16M793 346h20M799 354h11" stroke="${Y}" stroke-width="3" stroke-linecap="round"/>`:'');
-  o+=`<path d="M0 340Q210 312 460 344T900 346 1200 336V420H0z" fill="${n?D:B}"/><path d="${Array.from({length:44},(_,i)=>{const x=(i*137)%1200,y=366+(i*53)%50;return `M${x} ${y}l3-11m3 11l1-14m4 14l4-9`}).join('')}" stroke="${M}" stroke-width="2" stroke-linecap="round"/>`;
-  $('scene').innerHTML=o;
+  const h=new Date().getHours()+new Date().getMinutes()/60,sky=meta().sky,p=sky!=='auto'?sky:h<5.5||h>=20?'night':h<8.5?'dawn':h<16.5?'day':'dusk',thin=innerWidth<620;if(p+thin===phase)return;phase=p+thin;$('scene').setAttribute('viewBox',thin?'470 0 420 420':'0 0 1200 420');$('scene').innerHTML=lakeScene(p);
 }
 
 /* ---------- views ---------- */
 const I={today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M6 6l1 1m10 10 1 1M6 18l1-1M17 7l1-1"/>',week:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4m6-4v4"/>',habits:'<circle cx="12" cy="8" r="2.500"/><path d="M12 5.500a3 3 0 115 2 3 3 0 01-3 4.500 3 3 0 01-4 0 3 3 0 01-3-4.500 3 3 0 115-2zM12 13v8m0-2c3 0 4-1 5-3"/>',focus:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M10 3h4"/>',body:'<path d="M7 7v10M4 9v6M17 7v10m3-8v6M7 12h10"/>',books:'<path d="M5 4h4v16H5zM9 6h4v14H9zM14 7l4-1 3 13-4 1z"/>',money:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h3"/>',goals:'<path d="M3 19l6-10 4 6 2-3 6 7zM9 9V4l4 1.500L9 7"/>',journal:'<path d="M6 4h12v16H6zM9 4v16m3-11h3"/>',grow:'<path d="M12 21v-9M12 14c-5 0-7-3-7-7 5 0 7 3 7 7zM12 12c0-4 2-7 7-7 0 5-3 7-7 7z"/>',more:'<circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/>'},cap=v=>v[0].toUpperCase()+v.slice(1),MAIN=['today','week','habits','focus','more'];
 $('nav').innerHTML=Object.keys(I).map(v=>`<a href="#${v}" id="n-${v}" class="${MAIN.includes(v)?'':'x'}"><svg viewBox="0 0 24 24">${I[v]}</svg>${cap(v)}</a>`).join('');
-let view='today',wk=0,jk=TK(),yr=Math.max(2027,new Date().getFullYear()),flips={};
-function go(v){view=I[v]||v==='setup'?v:'today';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+view));Object.keys(I).forEach(k=>k===view||(k==='more'&&!MAIN.includes(view))?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current'));fillInputs();draw();flurry()}
+const navPill=()=>pill($('nav'),[...$('nav').querySelectorAll('[aria-current]')].find(x=>x.offsetWidth));document.fonts.ready.then(navPill);
+let opening=false,view='today',wk=0,jk=TK(),yr=Math.max(2027,new Date().getFullYear()),flips={};
+const ORD=[...Object.keys(I),'setup'];
+function go(v){const was=view;view=I[v]||v==='setup'?v:'today';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+view));Object.keys(I).forEach(k=>k===view||(k==='more'&&!MAIN.includes(view))?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current'));opening=true;fillInputs();draw();opening=false;flurry();navPill();openView($('v-'+view),ORD.indexOf(view)<ORD.indexOf(was)?-1:1)}
 addEventListener('hashchange',async()=>{if(await arrive())go('today');else go(location.hash.slice(1));scrollTo(0,0)});
-const put=(id,h)=>{const e=$(id);if(e._h===h)return;const f=document.activeElement,fid=e.contains(f)&&f.id;e._h=h;e.innerHTML=h;if(fid&&$(fid))$(fid).focus({preventScroll:true})};
+const put=(id,h)=>{const e=$(id);if(e._h===h)return;const f=document.activeElement,fid=e.contains(f)&&f.id,first=e._h===undefined;e._h=h;first?e.innerHTML=h:render(e,h,opening);if(fid&&$(fid)&&document.activeElement!==$(fid))$(fid).focus({preventScroll:true});e.querySelectorAll('.seg').forEach(x=>pill(x,x.querySelector('[aria-pressed=true]')));if(e.classList.contains('seg'))pill(e,e.querySelector('.sel'))};
 const order=a=>[...a].sort((x,y)=>(x.time??9999)-(y.time??9999));
-const taskRow=(t,k)=>`<div class="task ${t.done?'done':''}" ${t.rep||view!=='week'?'':`draggable="true" data-drag="${esc(t.id)}" data-k="${k}"`}><button class="tick" id="t-${view}-${esc(t.id)}" data-tick="${esc(t.id)}" data-rep="${t.rep?1:''}" data-k="${k}" aria-pressed="${!!t.done}" aria-label="Done: ${esc(t.title)}"><i></i></button><button class="name" id="e-${view}-${esc(t.id)}" data-task="${esc(t.id)}" data-rep="${t.rep?1:''}" data-k="${k}">${esc(t.title)}${t.rep?' <span class="rep" title="Repeats">↻</span>':''}</button>${t.time!=null?`<time class="num">${clock(t.time)}${t.dur?', '+mins(t.dur):''}</time>`:''}</div>`;
+const taskRow=(t,k)=>`<div data-key="r-${view}-${esc(t.id)}" class="task ${t.done?'done':''}" ${t.rep||view!=='week'?'':`draggable="true" data-drag="${esc(t.id)}" data-k="${k}"`}><button class="tick" id="t-${view}-${esc(t.id)}" data-tick="${esc(t.id)}" data-rep="${t.rep?1:''}" data-k="${k}" aria-pressed="${!!t.done}" aria-label="Done: ${esc(t.title)}"><i></i></button><button class="name" id="e-${view}-${esc(t.id)}" data-task="${esc(t.id)}" data-rep="${t.rep?1:''}" data-k="${k}"><span class="tx">${esc(t.title)}</span>${t.rep?' <span class="rep" title="Repeats">↻</span>':''}</button>${t.time!=null?`<time class="num">${clock(t.time)}${t.dur?', '+mins(t.dur):''}</time>`:''}</div>`;
 const overdue=()=>{const o=[];for(let i=1;i<=14;i++){const k=plus(TK(),-i);day(k).tasks.forEach(t=>t.done||o.push([k,t]))}return o};
 const streak=id=>{let k=TK(),n=0;if(!day(k).habits[id])k=plus(k,-1);while(day(k).habits[id]&&n<2000){n++;k=plus(k,-1)}return n};
 const DAYN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const days=n=>n+(n===1?' day':' days');
-const PET=['#ee4b3a','#ffc426','#ff9d90','#fdfdfa','#ffc426'];
+const PET=['#f4765a','#ffbe5c','#f0a3b4','#fff3e2','#e58fb4'];
 function flower(x,i,on,st){const c=PET[i%5],h=58+Math.min(st,30)*1.9,y=150-h,k=i%5;let b='';
   if(k===0)for(let a=0;a<360;a+=45)b+=`<ellipse cx="39" cy="${y-12}" rx="5.500" ry="12" fill="${c}" transform="rotate(${a} 39 ${y})"/>`;
   else if(k===1)b=`<path d="M22 ${y-16}q8 5 9 -4 q8 -12 16 0 q1 9 9 4 q4 30 -17 30 q-21 0 -17 -30z" fill="${c}"/><path d="M39 ${y-24}q-9 18 0 38 q9 -20 0 -38z" fill="#e59c0c"/>`;
-  else if(k===2)for(let n=0;n<13;n++)b+=`<circle cx="${39+(n%3-1)*(9-n*.45)}" cy="${y+16-n*3.6}" r="${5-n*.2}" fill="${n%2?c:'#ee4b3a'}"/>`;
-  else if(k===3)for(let a=0;a<360;a+=60)b+=`<circle cx="39" cy="${y-11}" r="9" fill="${a%120?c:'#ff9d90'}" transform="rotate(${a} 39 ${y})"/>`;
+  else if(k===2)for(let n=0;n<13;n++)b+=`<circle cx="${39+(n%3-1)*(9-n*.45)}" cy="${y+16-n*3.6}" r="${5-n*.2}" fill="${n%2?c:'#d9607c'}"/>`;
+  else if(k===3)for(let a=0;a<360;a+=60)b+=`<circle cx="39" cy="${y-11}" r="9" fill="${a%120?c:'#ffd3c2'}" transform="rotate(${a} 39 ${y})"/>`;
   else for(let a=0;a<360;a+=72)b+=`<path d="M39 ${y}q-12 -14 0 -24 q12 10 0 24z" fill="${c}" transform="rotate(${a} 39 ${y})"/>`;
-  if(k!==1&&k!==2)b+=`<circle cx="39" cy="${y}" r="6.500" fill="${k===0?'#ffc426':'#ee4b3a'}"/>`;
-  return `<button id="g-${esc(x.id)}" class="${on?'':'off'}" data-hab="${esc(x.id)}" data-k="${TK()}" aria-pressed="${on}" aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 78 150"><g class="st" style="transform:scaleY(${on?1:.42})"><path d="M39 150Q${i%2?34:44} ${(150+y)/2} 39 ${y}" fill="none" stroke="#b9c4ee" stroke-width="5" stroke-linecap="round"/><path d="M39 128q-20 -2 -22 -18 q20 0 22 18zM39 116q18 -3 20 -18 q-19 1 -20 18z" fill="#8b9ddd"/></g><g class="bl">${b}</g></svg></button>`}
+  if(k!==1&&k!==2)b+=`<circle cx="39" cy="${y}" r="6.500" fill="${k===0?'#ffd68a':'#f4765a'}"/>`;
+  return `<button id="g-${esc(x.id)}" class="${on?'':'off'}" data-hab="${esc(x.id)}" data-k="${TK()}" aria-pressed="${on}" aria-label="${esc(x.name)}" title="${esc(x.name)}"><svg viewBox="0 0 78 150"><g class="sw"><g class="st" style="transform:scaleY(${on?1:.42})"><path d="M39 150Q${i%2?34:44} ${(150+y)/2} 39 ${y}" fill="none" stroke="#8fc3a4" stroke-width="5" stroke-linecap="round"/><path d="M39 128q-20 -2 -22 -18 q20 0 22 18zM39 116q18 -3 20 -18 q-19 1 -20 18z" fill="#6fae92"/></g><g class="bl">${b}</g></g></svg></button>`}
 const FACE=[['Rough','M11 25q7-7 14 0'],['Meh','M12 24q4-3 12 0'],['Okay','M12 23h12'],['Good','M12 21q6 5 12 0'],['Great','M10 20q8 11 16 0z']];
 const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const allDays=()=>Object.keys(docs).filter(i=>i[0]==='d').map(i=>i.slice(2)).sort();
 const last7=()=>Array.from({length:7},(_,i)=>plus(TK(),i-6)),bars=(ks,f,lab)=>{const v=ks.map(f),mx=Math.max(...v,1);return `<div class="fb">${v.map(n=>`<div title="${lab(n)}"><i class="${n?'':'z'}" style="height:${n/mx*100}%"></i></div>`).join('')}${ks.map(x=>`<span>${fmt(x,{weekday:'narrow'})}</span>`).join('')}</div>`};
 const setT=(g,u)=>g.w?`${+g.w} ${u} × ${+g.r}`:`${+g.r} reps`;
-const BC=['#22398a','#c9331f','#4a60b4','#1a2c6e','#a92a1a','#22398a','#c9331f','#4a60b4'],hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
-function xp(){let n=0;for(const k of allDays()){const d=day(k);n+=5*(d.tasks.filter(t=>t.done).length+Object.keys(d.rdone).length)+10*Object.keys(d.habits).length+d.focus.reduce((a,x)=>a+x.min,0)/5+(d.journal?10:0)+(d.gym.length?15:0)+d.pages/5}return Math.floor(n)}
+const BC=['#2c736a','#b8483a','#4a5d8a','#174c50','#8e3f5e','#9a5a26','#6a4a78','#3f6b45'],hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+function xp(){let n=0;for(const k of allDays()){const d=day(k);n+=5*(d.tasks.filter(t=>t.done).length+Object.keys(d.rdone).length)+10*Object.keys(d.habits).length+d.focus.reduce((a,x)=>a+x.min,0)/5+(d.journal?10:0)+(d.gym.length?15:0)+d.pages/5+(d.stone?20:0)}return Math.floor(n)}
 function treeSvg(lv,part){let q=11;const R=()=>(q=(q*16807)%2147483647)/2147483647,dep=Math.min(8,3+Math.ceil(lv/2)),L=34+Math.min(lv,12)*2.6,tips=[];let o='';
-  (function b(x,y,a,l,d){const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="${'var(--ink)'}" stroke-width="${(1+d*1.55).toFixed(1)}"/>`;if(d<=1){tips.push([X,Y]);return}b(X,Y,a-.28-R()*.28,l*(.74+R()*.12),d-1);b(X,Y,a+.28+R()*.28,l*(.74+R()*.12),d-1)})(180,262,-Math.PI/2,L,dep);
-  const f=tips.map((t,i)=>{const bloom=i/tips.length<part,c=bloom?['#ee4b3a','#ffc426','#ff9d90'][i%3]:['#8b9ddd','#b9c4ee'][i%2];return `<circle cx="${(t[0]+R()*8-4).toFixed(1)}" cy="${(t[1]+R()*8-4).toFixed(1)}" r="${(7+R()*5).toFixed(1)}" fill="${c}"/><circle cx="${(t[0]+R()*22-11).toFixed(1)}" cy="${(t[1]+R()*18-7).toFixed(1)}" r="${(5+R()*4).toFixed(1)}" fill="${['#8b9ddd','#6f84cf'][i%2]}"/>`}).sort(()=>R()-.5).join('');
-  return `<svg viewBox="0 0 360 290" role="img" aria-label="Your tree at level ${lv}"><ellipse cx="180" cy="270" rx="150" ry="16" fill="var(--tint2)"/><g fill="none" stroke-linecap="round">${o}</g>${f}</svg>`}
+  (function b(x,y,a,l,d){const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="#8f5a49" stroke-width="${(1+d*1.55).toFixed(1)}"/>`;if(d<=1){tips.push([X,Y]);return}b(X,Y,a-.28-R()*.28,l*(.74+R()*.12),d-1);b(X,Y,a+.28+R()*.28,l*(.74+R()*.12),d-1)})(180,262,-Math.PI/2,L,dep);
+  const f=tips.map((t,i)=>{const bloom=i/tips.length<part,c=bloom?['#f4765a','#ffbe5c','#f0a3b4'][i%3]:['#6fae92','#9fd0b4'][i%2];return `<circle cx="${(t[0]+R()*8-4).toFixed(1)}" cy="${(t[1]+R()*8-4).toFixed(1)}" r="${(7+R()*5).toFixed(1)}" fill="${c}"/><circle cx="${(t[0]+R()*22-11).toFixed(1)}" cy="${(t[1]+R()*18-7).toFixed(1)}" r="${(5+R()*4).toFixed(1)}" fill="${['#6fae92','#4f9078'][i%2]}"/>`}).sort(()=>R()-.5).join('');
+  return `<svg viewBox="0 0 360 290" role="img" aria-label="Your tree at level ${lv}"><ellipse cx="180" cy="270" rx="150" ry="16" fill="var(--tint2)"/><g class="lv"><g fill="none" stroke-linecap="round">${o}</g>${f}</g></svg>`}
 let mo0=0,br=null,left0=null;
-const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-// A move is one open task or habit. Using one rolls the number and tears a ticket off the strip.
-function moves(ts,hs){const all=ts.map(t=>t.done).concat(hs),n=all.filter(x=>!x).length,used=all.length-n,R=$('roll'),was=left0;left0=n;
-  $('moves').style.display=all.length?'':'none';if(!all.length)return;
-  $('mvt').textContent=n?(n===1?'move left today':'moves left today'):'Every move used. Go enjoy the evening.';
-  if(was===n&&$('stubs').childElementCount)return;
-  R.innerHTML=`<span>${n}</span>`;R.style.minWidth=String(n).length>1?'1.5em':'';
-  const cap1=Math.min(all.length,12),u=Math.min(used,Math.max(cap1-n,0));
-  $('stubs').innerHTML=n?Array.from({length:cap1},(_,i)=>`<span class="tk ${i>=cap1-u?'u':''}"><i></i></span>`).join(''):'<span class="stamp disp">Done</span>';
-  $('stubs').style.height=n?'':'auto';if(was===null||was===n||calm())return;
-  const dn=n<was,ez='cubic-bezier(.2,.8,.3,1)',o=document.createElement('span');o.className='out';o.textContent=was;R.append(o);
-  o.animate([{transform:'none'},{transform:`translateY(${dn?-100:100}%)`}],{duration:420,easing:ez,fill:'forwards'}).onfinish=()=>o.remove();
-  R.firstChild.animate([{transform:`translateY(${dn?100:-100}%)`},{transform:'none'}],{duration:420,easing:ez});
-  if(!n){$('stubs').firstChild.animate([{transform:'rotate(6deg) scale(1.9)',opacity:0},{transform:'rotate(-5deg) scale(.94)',opacity:1,offset:.7},{transform:'rotate(-5deg) scale(1)'}],{duration:420,easing:'ease-out'});return}
-  const tk=$('stubs').children[cap1-u];if(dn&&tk){const i=tk.firstChild;i.style.display='block';i.animate([{transform:'none',opacity:1},{transform:'rotate(14deg) translate(4px,-7px)',opacity:1,offset:.25},{transform:'rotate(74deg) translate(60px,34px)',opacity:0}],{duration:760,easing:'ease-in'}).onfinish=()=>i.style.display=''}
-}
-// If the counter is off screen, the ticket shows up where you tapped.
-function ticket(b){if(calm()||!left0&&left0!==0)return;const q=$('moves').getBoundingClientRect();if(view!=='today'||(q.top>0&&q.bottom<innerHeight-70))return;const c=b.getBoundingClientRect(),e=document.createElement('div');e.className='fly';e.textContent=left0?left0+(left0===1?' move left':' moves left'):'All done';e.style.left=Math.min(c.left+8,innerWidth-150)+'px';e.style.top=c.top-34+'px';document.body.append(e);
-  e.animate([{transform:'translateY(14px) rotate(-4deg)',opacity:0},{transform:'rotate(-4deg)',opacity:1,offset:.2},{transform:'rotate(-2deg)',opacity:1,offset:.7},{transform:'translate(30px,40px) rotate(24deg)',opacity:0}],{duration:1500,easing:'ease-out'}).onfinish=()=>e.remove()}
+/* ---------- the hearth: finished things feed the fire, a cleared day leaves a stone ---------- */
+$('fire').innerHTML=FIRE;
+const lit=k=>{const d=docs['d-'+k];return !!d&&((d.tasks||[]).some(t=>t.done)||Object.keys(d.rdone||{}).length>0||Object.keys(d.habits||{}).length>0||(d.focus||[]).length>0)};
+const fireRun=()=>{let k=TK(),n=0;if(!lit(k))k=plus(k,-1);while(lit(k)&&n<2000){n++;k=plus(k,-1)}return n};
+const stones=()=>allDays().filter(k=>docs['d-'+k].stone);
+const level=()=>{let n=xp(),lv=1;while(n>=lv*100){n-=lv*100;lv++}return{lv,n,need:lv*100-n}};
+const allOf=k=>tasksOf(k).map(t=>t.done).concat(meta().habits.map(x=>!!day(k).habits[x.id]));
+function moves(ts,hs){const all=ts.map(t=>t.done).concat(hs),n=all.filter(x=>!x).length,used=all.length-n,f=all.length?used/all.length:0,R=$('roll'),run=fireRun(),L=level(),st=stones().filter(k=>k.startsWith(TK().slice(0,7))).length;
+  document.documentElement.style.setProperty('--fire',f.toFixed(2));$('fire').style.setProperty('--lit',used?1:0);
+  R.hidden=!n;if(left0===null||opening)R.textContent=n;else roll(R,String(n));left0=n;
+  $('mvt').textContent=!all.length?'Add something above to lay the first log.':n?(n===1?'move left today':'moves left today'):'All done. The fire is roaring.';
+  put('stubs',all.length?Array.from({length:Math.min(all.length,14)},(_,i)=>`<span class="tk ${i<Math.round(used/all.length*Math.min(all.length,14))?'u':''}"></span>`).join(''):'');
+  put('p-lv',`<div class="bar"><i style="width:${L.n/L.lv}%"></i></div><div class="row sp" style="gap:2px 14px"><p class="small soft">Level ${L.lv}, ${L.need} points to go</p><button class="bare small" data-go="grow" id="gomn">${run>1?days(run)+' of fire':'Your mantel'}${st?', '+st+(st===1?' stone':' stones'):''}</button></div>`)}
+const KEEP=()=>{const D=allDays(),A=f=>D.reduce((a,k)=>a+f(day(k)),0);let best=0,run=0,p='';for(const k of D){if(!lit(k)){run=0;continue}run=p&&plus(p,1)===k?run+1:1;p=k;best=Math.max(best,run)}const T1=A(d=>d.tasks.filter(t=>t.done).length+Object.keys(d.rdone).length);
+  return[['first','First light','Finish one thing',best,1,'today'],['run3','Kept warm','Finish something 3 days in a row',best,3,'habits'],['run7','A week of fire','7 days in a row',best,7,'week'],['run30','A month of fire','30 days in a row',best,30,'grow'],['logs','A hundred logs','Finish 100 tasks',T1,100,'goals'],['stones','Stone collector','Clear 10 whole days',stones().length,10,'more'],['deep','Deep work','Focus for 10 hours',Math.floor(A(d=>d.focus.reduce((a,x)=>a+x.min,0))/60),10,'focus'],['book','Last page','Finish a book',meta().books.filter(b=>b.done).length,1,'books'],['story','Storyteller','Write on 10 days',A(d=>d.journal?1:0),10,'journal'],['strong','Oak strong','Work out 20 times',A(d=>d.gym.length?1:0),20,'body']]};
+const gotK=()=>KEEP().filter(x=>x[3]>=x[4]);
+// Call before a change to remember where things stand, then run what it returns after the change.
+function reward(b,pts){const lv=level().lv,had=new Set(ls.get('pl-kp')||gotK().map(x=>x[0])),k=TK(),open=allOf(k).some(x=>!x);return()=>{
+  sparks(b,view==='today'?$('fire'):null,pts);const all=allOf(k),now=gotK(),nw=now.find(x=>!had.has(x[0])),L=level().lv;ls.set('pl-kp',[...new Set([...had,...now.map(x=>x[0])])]);
+  const clear=open&&all.length&&all.every(Boolean);if(clear){change('d-'+k,d=>{d.stone=true});setTimeout(()=>showStone(k,true),calm()?0:M.story+250)}
+  else if(nw)setTimeout(()=>toast('Keepsake earned: '+nw[1]),M.story);else if(L>lv)setTimeout(()=>toast(`Level ${L}. Your tree grew.`),M.story)}}
+// Unchecking something today gives the stone back until the day is clear again.
+const unclear=k=>{if(k===TK()&&docs['d-'+k]?.stone&&allOf(k).some(x=>!x))change('d-'+k,d=>{d.stone=false})};
+function showStone(k,won){const w=$('win'),s=stoneOf(k)[0],n=allOf(k).length,run=fireRun();if(w.open||$('dlg').open||(won&&!day(k).stone))return;
+  w.innerHTML=`<div class="gem">${stoneSvg(k)}</div><h2 id="wt">${s[0]}</h2><p>${won?`You cleared all ${n===1?'of today':n+' moves today'}.${run>1?` The fire has been lit ${days(run)} in a row.`:''}`:'From '+fmt(k,{weekday:'long',month:'long',day:'numeric'})}</p><button class="go ${won?'sweep':''}" id="wok">${won?'Put it on the mantel':'Close'}</button>`;
+  w.showModal();$('wok').onclick=()=>w.close();if(!won)return;buzz([15,60,30]);if(!calm()){w.querySelector('.gem').animate([{transform:'scale(.2) rotate(-60deg)',opacity:0},{transform:'none',opacity:1}],{duration:M.story,easing:M.bouncy});[...w.children].slice(1).forEach((x,i)=>rise(x,i+5))}}
+$('win').addEventListener('click',e=>{if(e.target===$('win'))$('win').close()});
 const mon=k=>plus(k,-((from(k).getDay()+6)%7)),span=(a,b)=>(from(b)-from(a))/864e5;
 // What a goal asks for in the week starting on Monday a, judged against a steady pace to its due date.
 function ask1(g,a){let did=0,later=0;for(let i=0;i<7;i++)did+=day(plus(a,i)).goals[g.id]||0;for(let x=plus(a,7);x<=TK();x=plus(x,1))later+=day(x).goals[g.id]||0;
@@ -308,7 +299,7 @@ function toCalendar(L){if(!L.length){toast('No timed tasks ahead');return}const 
 function more(now,k,d,m){
   if(view==='today'){
     put('garden',m.habits.map((x,i)=>flower(x,i,!!d.habits[x.id],streak(x.id))).join(''));
-    put('p-feel',`<h2>How do you feel?</h2><div class="faces">${FACE.map(([n,p])=>`<button id="fe-${n}" data-mood="${n}" data-now="1" aria-pressed="${d.mood===n}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.500"/><path d="M13 13.500v1M23 13.500v1"/><path d="${p}"/></svg>${n}</button>`).join('')}</div>`);
+    put('p-feel',`<h2>How do you feel?</h2><div class="faces seg">${FACE.map(([n,p])=>`<button id="fe-${n}" data-mood="${n}" data-now="1" aria-pressed="${d.mood===n}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.500"/><path d="M13 13.500v1M23 13.500v1"/><path d="${p}"/></svg>${n}</button>`).join('')}</div>`);
     const b=m.books.find(x=>!x.done);
     put('p-read',b?`<div class="row sp"><h2>Reading</h2><span class="soft small">${d.pages?d.pages+' pages today':''}</span></div><p style="margin-top:8px;overflow-wrap:anywhere">${esc(b.title)}</p><div class="meter"><i style="width:${Math.min(100,b.at/b.pages*100)}%"></i></div><p class="soft small num">Page ${+b.at} of ${+b.pages}</p><div class="add">${[5,10,25].map(n=>`<button id="rp${n}" data-page="${n}" data-b="${esc(b.id)}">+${n} pages</button>`).join('')}</div>`:`<h2>Reading</h2><p class="soft" style="margin:8px 0">Put a book on your shelf and track your page.</p><button id="rnew" data-newbook="1">Add a book</button>`);
     const t=d.spend.reduce((a,x)=>a+x.amt,0),M=month(k.slice(0,7)),lim=m.cats.reduce((a,c)=>a+c.limit,0);
@@ -344,19 +335,21 @@ function more(now,k,d,m){
     put('mc',m.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join(''));
     put('p-cats',m.cats.map(c=>{const n=M.by[c.id]||0;return `<button class="cat" id="cc-${esc(c.id)}" data-cat="${esc(c.id)}"><span class="row sp"><span>${esc(c.name)}</span><span class="soft num">${usd(n)}${c.limit?' of '+usd(c.limit):''}</span></span>${c.limit?`<div class="meter" style="margin-bottom:0"><i style="width:${Math.min(100,n/c.limit*100)}%"></i></div>`:''}</button>`}).join(''));
     const nm=Object.fromEntries(m.cats.map(c=>[c.id,c.name]));
-    put('p-exp','<h2>Expenses</h2>'+(M.list.map(([x,e])=>`<div class="log" style="align-items:center"><span style="overflow-wrap:anywhere;flex:1">${esc(e.what||nm[e.cat]||'Spending')}<br><span class="soft small">${esc(nm[e.cat]||'Other')}, ${fmt(x,{month:'short',day:'numeric'})}</span></span><span class="num">${usd(e.amt)}</span><button class="bare" id="xe-${esc(e.id)}" data-delexp="${esc(e.id)}" data-k="${x}" aria-label="Delete ${esc(e.what)}">×</button></div>`).join('')||'<p class="soft" style="margin-top:8px">Nothing logged this month.</p>'));
+    put('p-exp','<h2>Expenses</h2>'+(M.list.map(([x,e])=>`<div class="log" data-key="ex-${esc(e.id)}" style="align-items:center"><span style="overflow-wrap:anywhere;flex:1">${esc(e.what||nm[e.cat]||'Spending')}<br><span class="soft small">${esc(nm[e.cat]||'Other')}, ${fmt(x,{month:'short',day:'numeric'})}</span></span><span class="num">${usd(e.amt)}</span><button class="bare" id="xe-${esc(e.id)}" data-delexp="${esc(e.id)}" data-k="${x}" aria-label="Delete ${esc(e.what)}">×</button></div>`).join('')||'<p class="soft" style="margin-top:8px">Nothing logged this month.</p>'));
   }
   if(view==='grow'){
-    let n=xp(),lv=1;while(n>=lv*100){n-=lv*100;lv++}
+    const{lv,n}=level(),ym=k.slice(0,7),first=(new Date(now.getFullYear(),now.getMonth(),1).getDay()+6)%7,S=stones();
+    put('p-mantel',`<div class="row sp"><h2>Your mantel</h2><span class="soft small">${S.length} ${S.length===1?'stone':'stones'} so far</span></div><p class="soft small">Finish everything on a day to earn its stone. Each date has its own.</p><div class="mantel">${'<b></b>'.repeat(first)}${Array.from({length:new Date(now.getFullYear(),now.getMonth()+1,0).getDate()},(_,i)=>{const x=ym+'-'+pad(i+1);return day(x).stone?`<button id="sn-${x}" data-stone="${x}" aria-label="${stoneOf(x)[0][0]}, ${fmt(x,{month:'long',day:'numeric'})}">${stoneSvg(x)}</button>`:`<span class="${x===k?'n':''}" data-key="sn0-${x}">${i+1}</span>`}).join('')}</div>`);
+    put('p-keeps',`<h2>Keepsakes</h2><div class="keeps" style="margin-top:8px">${KEEP().map(x=>{const g=x[3]>=x[4];return `<div class="keep ${g?'got':''}" data-key="kp-${x[0]}"><svg viewBox="0 0 24 24">${I[x[5]]}</svg><div><b class="word">${x[1]}</b><br><span class="soft small">${x[2]}${g||x[4]===1?'':`, ${x[3]} of ${x[4]}`}</span>${g?'':`<div class="meter"><i style="width:${Math.min(100,x[3]/x[4]*100)}%"></i></div>`}</div></div>`}).join('')}</div>`);
     put('tree',`<div class="row sp"><h2>Your tree</h2><span class="soft small">Level ${lv}</span></div>${treeSvg(lv,n/(lv*100))}<div class="meter"><i style="width:${n/lv}%"></i></div><p class="soft small">${lv*100-n} points to level ${lv+1}. Tasks, habits, focus, reading, workouts and journaling all help it grow, and blossoms show how close you are.</p>`);
     const W=last7(),A=f=>W.reduce((a,x)=>a+f(day(x)),0),c1=x=>Math.min(1,x),T7=W.flatMap(tasksOf),B=[
-      ['Body','var(--red)',(c1(A(x=>c1(x.sleep/8))/7)+c1(A(x=>x.gym.length?1:0)/3))/2,'8 hours of sleep a night and 3 workouts'],
-      ['Mind','var(--sun)',(c1(A(x=>x.pages)/70)+c1(A(x=>x.journal?1:0)/4)+c1(A(x=>x.focus.reduce((a,y)=>a+y.min,0))/150))/3,'70 pages, 4 entries, 150 focus min'],
-      ['Life','var(--ink)',((T7.length?T7.filter(t=>t.done).length/T7.length:0)+(m.habits.length?c1(A(x=>m.habits.filter(h=>x.habits[h.id]).length)/m.habits.length/7):0))/2,'tasks and habits done']];
+      ['Body','var(--accent)',(c1(A(x=>c1(x.sleep/8))/7)+c1(A(x=>x.gym.length?1:0)/3))/2,'8 hours of sleep a night and 3 workouts'],
+      ['Mind','var(--glow)',(c1(A(x=>x.pages)/70)+c1(A(x=>x.journal?1:0)/4)+c1(A(x=>x.focus.reduce((a,y)=>a+y.min,0))/150))/3,'70 pages, 4 entries, 150 focus min'],
+      ['Life','#6bb5a2',((T7.length?T7.filter(t=>t.done).length/T7.length:0)+(m.habits.length?c1(A(x=>m.habits.filter(h=>x.habits[h.id]).length)/m.habits.length/7):0))/2,'tasks and habits done']];
     put('p-bal',`<h2>Life balance</h2><p class="soft small" style="margin-bottom:12px">Your last 7 days</p><div class="rings"><svg viewBox="0 0 150 150" aria-hidden="true">${B.map((b,i)=>{const R=66-i*18,C=2*Math.PI*R;return `<circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--tint)" stroke-width="13"/>${b[2]>.005?`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${b[1]}" stroke-width="13" stroke-dasharray="${(C*b[2]).toFixed(1)} ${C.toFixed(1)}"/>`:''}`}).join('')}</svg><div>${B.map(b=>`<p style="--c:${b[1]}"><span>${b[0]}</span><b class="num" style="font-weight:750">${Math.round(b[2]*100)}%</b></p>`).join('')}</div></div>${B.map(b=>`<p class="soft small">${b[0]}: ${b[3]}</p>`).join('')}`);
     put('p-br',br?'<button id="bst">Stop</button>':[1,3,5].map(n=>`<button id="b${n}" data-breath="${n}">${n} min</button>`).join(''));
   }
-  if(view==='more')put('p-more',['goals','journal','body','books','money','grow','setup'].map(v=>`<a class="panel" href="#${v}"><svg viewBox="0 0 24 24">${I[v]||'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>'}</svg><span>${cap(v)}<br><span class="soft small">${{goals:'Targets and countdowns',journal:'Daily entries',body:'Gym log and sleep',books:'Your bookshelf',money:'Spending and budget',grow:'Tree, balance, breathe',setup:'Name, sky, backups'}[v]}</span></span></a>`).join(''));
+  if(view==='more')put('p-more',['goals','journal','body','books','money','grow','setup'].map(v=>`<a class="panel" href="#${v}"><svg viewBox="0 0 24 24">${I[v]||'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>'}</svg><span>${cap(v)}<br><span class="soft small">${{goals:'Targets and countdowns',journal:'Daily entries',body:'Gym log and sleep',books:'Your bookshelf',money:'Spending and budget',grow:'Mantel, tree, breathe',setup:'Name, sky, backups'}[v]}</span></span></a>`).join(''));
 }
 function month(K){const list=[],by={};let sum=0;for(const x of allDays())if(x.startsWith(K))for(const e of day(x).spend){list.unshift([x,e]);by[e.cat]=(by[e.cat]||0)+e.amt;sum+=e.amt}return{list,by,sum}}
 const guess=w=>{const C=meta().cats,t=w.toLowerCase(),f=C.find(c=>t.includes(c.name.toLowerCase()));if(f)return f.id;const g=/lunch|dinner|breakfast|coffee|food|grocer|pizza|snack|boba|chipotle/.test(t)?'food':/uber|lyft|gas|bus|train|parking|flight/.test(t)?'ride':/movie|game|concert|ticket|spotify|party/.test(t)?'fun':/book|supplies|tuition|class|print/.test(t)?'school':'other';return(C.find(c=>c.id===g)||C[C.length-1]).id};
@@ -366,11 +359,11 @@ const turn=(id,to)=>{const b=meta().books.find(x=>x.id===id);if(!b)return;to=Mat
 function bookDlg(id){const b=meta().books.find(x=>x.id===id);
   if(!b){ask(`<h2>Add a book</h2><label>Title<input id="f1" required maxlength="120"></label><label>Author<input id="f2" maxlength="80"></label><div class="two"><label>Pages<input id="f3" type="number" min="1" max="20000" required inputmode="numeric"></label><label>I'm on page<input id="f4" type="number" min="0" value="0" inputmode="numeric"></label></div><label class="check"><input type="checkbox" id="f5"> Already finished</label>`,()=>{const t=$('f1').value.trim(),p=+$('f3').value;if(!t||!p)return false;const x={id:uid(),title:t,author:$('f2').value.trim(),pages:p,at:$('f5').checked?p:Math.min(p,+$('f4').value||0),done:$('f5').checked?TK():'',note:''};change('meta',m=>{m.books.push(x)})});$('f1').focus();return}
   const w=last7().reduce((a,x)=>a+day(x).pages,0)/7,pace=Math.max(5,Math.round(w)||20),est=at=>{const n=Math.ceil((b.pages-at)/pace);return at>=b.pages?'You reached the last page.':`At ${pace} pages a day, you finish ${fmt(plus(TK(),n),{month:'long',day:'numeric'})}.`};
-  ask(`<div><h2 style="font-size:20px">${esc(b.title)}</h2><p class="soft">${esc(b.author)}</p></div><p><span class="big num" id="bn">${+b.at}</span> <span class="soft">of ${+b.pages} pages</span></p><input type="range" id="f1" min="0" max="${+b.pages}" value="${+b.at}" aria-label="Current page" style="padding:0;accent-color:var(--hot)"><div class="row">${[5,10,25].map(n=>`<button type="button" data-bump="${n}">+${n}</button>`).join('')}</div><p class="soft small" id="be">${est(b.at)}</p><label>What stayed with you?<textarea id="f2" rows="3" maxlength="4000">${esc(b.note)}</textarea></label><label class="check"><input type="checkbox" id="f3" ${b.done?'checked':''}> Finished</label>`,()=>{turn(id,$('f3').checked?b.pages:+$('f1').value);const n=$('f2').value,f=$('f3').checked;change('meta',m=>{const x=m.books.find(y=>y.id===id);x.note=n;x.done=f?x.done||TK():''})},()=>{change('meta',m=>{m.books=m.books.filter(x=>x.id!==id)});toast('Book removed',()=>change('meta',m=>{m.books.push(b)}))});
+  ask(`<div><h2 style="font-size:20px">${esc(b.title)}</h2><p class="soft">${esc(b.author)}</p></div><p><span class="big num" id="bn">${+b.at}</span> <span class="soft">of ${+b.pages} pages</span></p><input type="range" id="f1" min="0" max="${+b.pages}" value="${+b.at}" aria-label="Current page" style="padding:0;accent-color:var(--accent)"><div class="row">${[5,10,25].map(n=>`<button type="button" data-bump="${n}">+${n}</button>`).join('')}</div><p class="soft small" id="be">${est(b.at)}</p><label>What stayed with you?<textarea id="f2" rows="3" maxlength="4000">${esc(b.note)}</textarea></label><label class="check"><input type="checkbox" id="f3" ${b.done?'checked':''}> Finished</label>`,()=>{turn(id,$('f3').checked?b.pages:+$('f1').value);const n=$('f2').value,f=$('f3').checked;change('meta',m=>{const x=m.books.find(y=>y.id===id);x.note=n;x.done=f?x.done||TK():''})},()=>{change('meta',m=>{m.books=m.books.filter(x=>x.id!==id)});toast('Book removed',()=>change('meta',m=>{m.books.push(b)}))});
   const up=()=>{$('bn').textContent=$('f1').value;$('be').textContent=est(+$('f1').value)};$('f1').oninput=up;$('df').querySelectorAll('[data-bump]').forEach(e=>e.onclick=()=>{$('f1').value=+$('f1').value+ +e.dataset.bump;up()})}
 function catDlg(id){const c=meta().cats.find(x=>x.id===id);ask(`<h2>${c?'Edit category':'New category'}</h2><label>Name<input id="f1" required maxlength="30" value="${esc(c?c.name:'')}"></label><label>Monthly limit in dollars (0 for none)<input id="f2" type="number" min="0" step="any" inputmode="decimal" value="${c?+c.limit:0}"></label>`,()=>{const n=$('f1').value.trim(),l=+$('f2').value||0;if(!n)return false;const x={id:c?c.id:uid(),name:n,limit:l};change('meta',m=>{const i=m.cats.findIndex(y=>y.id===x.id);i<0?m.cats.push(x):m.cats[i]=x})},c&&meta().cats.length>1&&(()=>{change('meta',m=>{m.cats=m.cats.filter(x=>x.id!==id)});toast('Category deleted',()=>change('meta',m=>{m.cats.push(c)}))}))}
 function countDlg(id){const c=meta().counts.find(x=>x.id===id);ask(`<h2>${c?'Edit countdown':'New countdown'}</h2><label>What<input id="f1" required maxlength="60" value="${esc(c?c.title:'')}"></label><label>Date<input id="f2" type="date" required value="${c?c.date:''}"></label>`,()=>{const t=$('f1').value.trim(),x=$('f2').value;if(!t||!x)return false;const n={id:c?c.id:uid(),title:t,date:x};change('meta',m=>{m.counts=m.counts.filter(y=>y.id!==n.id).concat(n)})},c&&(()=>{change('meta',m=>{m.counts=m.counts.filter(x=>x.id!==id)});toast('Countdown deleted',()=>change('meta',m=>{m.counts.push(c)}))}))}
-$('gf').addEventListener('submit',e=>{e.preventDefault();const g={id:uid(),ex:$('gx').value.trim(),w:+$('gw').value||0,r:+$('gr').value};if(!g.ex||!g.r)return;change('d-'+TK(),d=>{d.gym.push(g)})});
+$('gf').addEventListener('submit',e=>{e.preventDefault();const g={id:uid(),ex:$('gx').value.trim(),w:+$('gw').value||0,r:+$('gr').value};if(!g.ex||!g.r)return;change('d-'+TK(),d=>{d.gym.push(g)});sparks(e.submitter||$('gf'),null,'Set done',9)});
 $('gx').addEventListener('input',()=>draw());
 $('sl').addEventListener('input',e=>{const v=+e.target.value;change('d-'+TK(),d=>{d.sleep=v})});
 $('mf').addEventListener('submit',e=>{e.preventDefault();const x={id:uid(),amt:+$('ma').value,cat:$('mc').value,what:$('mw').value.trim()};if(!(x.amt>0))return;change('d-'+TK(),d=>{d.spend.push(x)});$('ma').value=$('mw').value='';toast(usd(x.amt)+' added')});
@@ -384,7 +377,7 @@ function draw(){
     L.forEach(t=>{if(!put1&&(t.time==null||t.time>=nm)){rows+=line;put1=true}rows+=taskRow(t,k)});if(!put1)rows+=line;
     put('p-tasks',`<div class="row sp"><h2>Today</h2><span class="soft small">${L.length?L.filter(t=>t.done).length+' of '+L.length+' done':''}</span></div>${rows||'<p class="soft" style="margin:8px 0">Nothing planned. Try typing: gym at 8, call Mike at 6:30 and send proposal.</p>'}<div class="row"><button class="bare" id="addt" data-newtask="${k}">+ Add one</button>${od.length?`<button id="carry">Bring ${od.length} unfinished to today</button>`:''}${un?`<button id="cal">Alert me for ${un===1?'1 timed task':un+' timed tasks'}</button>`:''}</div>`);
     moves(tasksOf(k),m.habits.map(x=>!!d.habits[x.id]));nudge(k,m);
-    put('p-habits',`<div class="row sp"><h2>Habits</h2><span class="soft small">${m.habits.length?m.habits.filter(x=>d.habits[x.id]).length+' of '+m.habits.length:''}</span></div>`+(m.habits.map(x=>`<div class="task"><button class="tick" id="h-${esc(x.id)}" data-hab="${esc(x.id)}" data-k="${k}" aria-pressed="${!!d.habits[x.id]}" aria-label="${esc(x.name)}"><i></i></button><span class="name">${esc(x.name)}</span><time>${streak(x.id)?days(streak(x.id)):''}</time></div>`).join('')||`<p class="soft" style="margin:8px 0">Pick a few things to do every day.</p><button data-go="habits" id="gohab">Set up habits</button>`));
+    put('p-habits',`<div class="row sp"><h2>Habits</h2><span class="soft small">${m.habits.length?m.habits.filter(x=>d.habits[x.id]).length+' of '+m.habits.length:''}</span></div>`+(m.habits.map(x=>`<div class="task ${d.habits[x.id]?'done':''}" data-key="hb-${esc(x.id)}"><button class="tick" id="h-${esc(x.id)}" data-hab="${esc(x.id)}" data-k="${k}" aria-pressed="${!!d.habits[x.id]}" aria-label="${esc(x.name)}"><i></i></button><span class="name"><span class="tx">${esc(x.name)}</span></span><time>${streak(x.id)?days(streak(x.id)):''}</time></div>`).join('')||`<p class="soft" style="margin:8px 0">Pick a few things to do every day.</p><button data-go="habits" id="gohab">Set up habits</button>`));
     const fm=d.focus.reduce((a,x)=>a+x.min,0);
     put('p-focus',`<div class="row sp"><h2>Focus</h2><span class="soft small">${fm?mins(fm)+' today':''}</span></div>`+(T?`<p class="soft" style="margin:8px 0">${T.left!=null?'Paused':'Timer running'}${T.label?': '+esc(T.label):''}</p><button class="go" data-go="focus" id="gofoc">Open timer</button>`:`<div class="quickf">${[25,50,90].map(n=>`<button id="q${n}" data-start="${n}"><span class="big">${n}</span>min</button>`).join('')}</div>`));
     put('strip',Array.from({length:7},(_,i)=>{const x=plus(k,i),ts=tasksOf(x);return `<button id="s-${x}" class="${i?'':'t'}" data-newtask="${x}" aria-label="${fmt(x,{weekday:'long',month:'long',day:'numeric'})}, ${ts.length} planned. Add a task"><span class="small soft">${i?fmt(x,{weekday:'short'}):'Today'}</span><b class="num">${+x.slice(8)}</b><span class="dots">${ts.slice(0,4).map(t=>`<i class="${t.done?'d':''}"></i>`).join('')}${ts.length>4?'+'+(ts.length-4):''}</span></button>`}).join(''));
@@ -394,24 +387,24 @@ function draw(){
     $('wtitle').textContent=fmt(a,{month:'short',day:'numeric'})+' to '+fmt(z,a.slice(0,7)===z.slice(0,7)?{day:'numeric'}:{month:'short',day:'numeric'});
     const W=Array.from({length:7},(_,i)=>plus(a,i)),wt=W.flatMap(tasksOf),wf=W.map(x=>day(x).focus.reduce((q,y)=>q+y.min,0)),past=W.filter(x=>x<=k),hd=past.reduce((q,x)=>q+m.habits.filter(y=>day(x).habits[y.id]).length,0),mx=Math.max(...wf,1);
     put('p-recap',`<div class="stats"><div><b class="num">${wt.filter(t=>t.done).length}/${wt.length}</b><span class="soft small">tasks done</span></div><div><b class="num">${mins(wf.reduce((q,y)=>q+y,0))}</b><span class="soft small">focused</span></div><div><b class="num">${m.habits.length&&past.length?Math.round(hd/m.habits.length/past.length*100)+'%':'None'}</b><span class="soft small">habits kept</span></div><div><b class="num">${W.filter(x=>day(x).journal).length}</b><span class="soft small">journal days</span></div><div><b class="num">${W.filter(x=>day(x).gym.length).length}</b><span class="soft small">workouts</span></div><div><b class="num">${W.reduce((q,x)=>q+day(x).pages,0)}</b><span class="soft small">pages read</span></div></div><div><p class="soft small" style="margin-bottom:6px">Focus time each day</p><div class="fb">${wf.map((n,i)=>`<div title="${mins(n)}"><i class="${n?'':'z'}" style="height:${n/mx*100}%"></i></div>`).join('')}${W.map(x=>`<span>${fmt(x,{weekday:'narrow'})}</span>`).join('')}</div></div>`);
-    put('p-week',Array.from({length:7},(_,i)=>{const x=plus(a,i);return `<div class="panel ${x===k?'is':''}" data-drop="${x}"><div class="row sp"><h2>${fmt(x,{weekday:'short',day:'numeric'})}</h2><button class="bare" id="a-${x}" data-newtask="${x}" aria-label="Add task on ${fmt(x,{weekday:'long'})}">+<span> Add</span></button></div>${order(tasksOf(x)).map(t=>taskRow(t,x)).join('')||'<p class="soft small">Open</p>'}</div>`}).join(''));
+    put('p-week',Array.from({length:7},(_,i)=>{const x=plus(a,i);return `<div class="panel ${x===k?'is':''}" data-key="wd-${x}" data-drop="${x}"><div class="row sp"><h2>${fmt(x,{weekday:'short',day:'numeric'})}</h2><button class="bare" id="a-${x}" data-newtask="${x}" aria-label="Add task on ${fmt(x,{weekday:'long'})}">+<span> Add</span></button></div>${order(tasksOf(x)).map(t=>taskRow(t,x)).join('')||'<p class="soft small">Open</p>'}</div>`}).join(''));
   }
   if(view==='goals')put('p-goals',m.goals.map(g=>{const pc=Math.min(100,Math.round(g.done/g.target*100)),left=rnd(g.target-g.done),x=ask1(g,mon(k)),dl=g.due?Math.round(span(k,g.due)):null,more=rnd(x.need-x.did);
     const [w,late]=left<=0?['Finished',0]:dl!==null&&dl<0?['Past due since '+fmt(g.due,{month:'short',day:'numeric'}),1]:more>0?[g.target>1?`${more} ${esc(g.unit)} to go this week`:'Due this week',1]:x.did?['On track, this week is covered',0]:['On track, nothing due this week',0];
-    return `<div class="panel"><div class="row sp" style="flex-wrap:nowrap"><h2>${esc(g.title)}</h2><button class="bare" id="ge-${esc(g.id)}" data-goal="${esc(g.id)}">Edit</button></div><div class="bar"><i style="width:${pc}%"></i></div><div class="row sp"><p class="num"><span class="big">${g.target>1?+g.done:pc+'%'}</span> <span class="soft">${g.target>1?'of '+(+g.target)+' '+esc(g.unit):''}</span></p><div class="row">${g.target>1?`<button id="gm-${esc(g.id)}" data-step="-1" data-g="${esc(g.id)}" aria-label="Remove ${+g.step}">−</button><button class="go" id="gp-${esc(g.id)}" data-step="1" data-g="${esc(g.id)}">+${+g.step}</button>`:`<button id="gp-${esc(g.id)}" class="${left>0?'go':''}" data-step="${left>0?1:-1}" data-g="${esc(g.id)}">${left>0?'Mark done':'Not done yet'}</button>`}</div></div><p class="word ${late?'late':''}" style="margin-top:8px">${w}</p>${dl!==null&&dl>=0&&left>0?`<p class="soft small">${days(dl)} until ${fmt(g.due,{month:'long',day:'numeric'})}</p>`:''}</div>`}).join('')||`<div class="empty"><h2>What do you want out of 2027?</h2><p class="soft">Pick an idea below or write your own. Give it a number and a date, and the planner tells you what each week needs.</p></div>`);
+    return `<div class="panel" data-key="gl-${esc(g.id)}"><div class="row sp" style="flex-wrap:nowrap"><h2>${esc(g.title)}</h2><button class="bare" id="ge-${esc(g.id)}" data-goal="${esc(g.id)}">Edit</button></div><div class="bar"><i style="width:${pc}%"></i></div><div class="row sp"><p class="num"><span class="big">${g.target>1?+g.done:pc+'%'}</span> <span class="soft">${g.target>1?'of '+(+g.target)+' '+esc(g.unit):''}</span></p><div class="row">${g.target>1?`<button id="gm-${esc(g.id)}" data-step="-1" data-g="${esc(g.id)}" aria-label="Remove ${+g.step}">−</button><button class="go" id="gp-${esc(g.id)}" data-step="1" data-g="${esc(g.id)}">+${+g.step}</button>`:`<button id="gp-${esc(g.id)}" class="${left>0?'go':''}" data-step="${left>0?1:-1}" data-g="${esc(g.id)}">${left>0?'Mark done':'Not done yet'}</button>`}</div></div><p class="word ${late?'late':''}" style="margin-top:8px">${w}</p>${dl!==null&&dl>=0&&left>0?`<p class="soft small">${days(dl)} until ${fmt(g.due,{month:'long',day:'numeric'})}</p>`:''}</div>`}).join('')||`<div class="empty"><h2>What do you want out of 2027?</h2><p class="soft">Pick an idea below or write your own. Give it a number and a date, and the planner tells you what each week needs.</p></div>`);
   if(view==='habits'){
     const dow=(now.getDay()+6)%7;
-    put('p-hlist',m.habits.map(x=>`<div class="hab"><button class="name" id="he-${esc(x.id)}" data-habit="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${esc(x.name)}</button><span class="soft small">${days(streak(x.id))} in a row</span><div class="wk">${[...'MTWTFSS'].map((c,i)=>{const y=plus(k,i-dow);return `<button id="hw-${esc(x.id)}${i}" data-hab="${esc(x.id)}" data-k="${y}" aria-pressed="${!!day(y).habits[x.id]}" aria-label="${esc(x.name)}, ${fmt(y,{weekday:'long'})}" ${y>k?'disabled':''}>${c}</button>`}).join('')}</div></div>`).join('')||`<div class="empty"><h2>Start with two or three</h2><p class="soft">Tap one to add it, or write your own.</p><div class="chips">${['Read 10 pages','Work out','Stretch','Sleep by midnight','No phone in bed'].map((x,i)=>`<button id="hx${i}" data-hsug="${x}">${x}</button>`).join('')}</div></div>`);
-    let g='';for(let mo=0;mo<12;mo++){g+=`<div><span>${MON[mo][0].toUpperCase()+MON[mo].slice(1)}</span>`;for(let i=1;i<=new Date(yr,mo+1,0).getDate();i++){const y=yr+'-'+pad(mo+1)+'-'+pad(i),hs=docs['d-'+y]?.habits||{},n=m.habits.filter(x=>hs[x.id]).length;g+=`<i class="${y===k?'n':''}"${n?` style="background:color-mix(in oklab,var(--red) ${Math.round(30+70*n/m.habits.length)}%,var(--paper))"`:''}></i>`}g+='</div>'}
+    put('p-hlist',m.habits.map(x=>`<div class="hab" data-key="hr-${esc(x.id)}"><button class="name" id="he-${esc(x.id)}" data-habit="${esc(x.id)}" aria-label="Edit ${esc(x.name)}">${esc(x.name)}</button><span class="soft small">${days(streak(x.id))} in a row</span><div class="wk">${[...'MTWTFSS'].map((c,i)=>{const y=plus(k,i-dow);return `<button id="hw-${esc(x.id)}${i}" data-hab="${esc(x.id)}" data-k="${y}" aria-pressed="${!!day(y).habits[x.id]}" aria-label="${esc(x.name)}, ${fmt(y,{weekday:'long'})}" ${y>k?'disabled':''}>${c}</button>`}).join('')}</div></div>`).join('')||`<div class="empty"><h2>Start with two or three</h2><p class="soft">Tap one to add it, or write your own.</p><div class="chips">${['Read 10 pages','Work out','Stretch','Sleep by midnight','No phone in bed'].map((x,i)=>`<button id="hx${i}" data-hsug="${x}">${x}</button>`).join('')}</div></div>`);
+    let g='';for(let mo=0;mo<12;mo++){g+=`<div><span>${MON[mo][0].toUpperCase()+MON[mo].slice(1)}</span>`;for(let i=1;i<=new Date(yr,mo+1,0).getDate();i++){const y=yr+'-'+pad(mo+1)+'-'+pad(i),hs=docs['d-'+y]?.habits||{},n=m.habits.filter(x=>hs[x.id]).length;g+=`<i class="${y===k?'n':''}"${n?` style="background:color-mix(in oklab,var(--accent) ${Math.round(30+70*n/m.habits.length)}%,var(--card))"`:''}></i>`}g+='</div>'}
     const wait=Math.round((new Date(yr,0,1)-from(k))/864e5);
     put('p-year',`<div class="row sp"><h2>${yr}, day by day</h2><div class="row"><button id="yp" data-yr="-1" aria-label="Previous year">←</button><button id="yn" data-yr="1" aria-label="Next year">→</button></div></div><p class="soft small">${wait>0?'Starts in '+days(wait)+'. ':''}Brighter squares mean more habits done.</p><div class="yr" role="img" aria-label="Habit completion for ${yr}">${g}</div>`);
   }
   if(view==='focus'){
     put('p-tset',T?'':[15,25,50,90].map(n=>`<button id="d${n}" data-len="${n}" class="${len===n?'sel':''}">${n} min</button>`).join('')+`<button id="dc" data-len="c" class="${[15,25,50,90].includes(len)?'':'sel'}">${[15,25,50,90].includes(len)?'Custom':len+' min'}</button>`);
-    put('p-tctl',T?`<button class="go" id="tp">${T.left!=null?'Resume':'Pause'}</button><button id="tf">Finish and save</button><button class="bare" id="ts">Stop without saving</button>`:`<button class="go" id="tg" style="padding:0 34px">Start</button>`);
+    put('p-tctl',T?`<button class="go" id="tp">${T.left!=null?'Resume':'Pause'}</button><button id="tf">Finish and save</button><button class="bare" id="ts">Stop without saving</button>`:`<button class="go sweep" id="tg" style="padding:0 34px">Start</button>`);
     put('fopts',tasksOf(k).filter(t=>!t.done).map(t=>`<option value="${esc(t.title)}">`).join(''));
     const sum=a=>a.reduce((x,y)=>x+y.min,0);let w=0;for(let i=0;i<7;i++)w+=sum(day(plus(k,-i)).focus);
-    put('p-flog',`<h2>Time saved</h2><p style="margin:6px 0 10px"><span class="big num">${mins(sum(d.focus))}</span><br><span class="soft small">today, ${mins(w)} in the last 7 days</span></p>`+([...d.focus].reverse().map(x=>`<div class="log"><span style="overflow-wrap:anywhere">${esc(x.label||'Focus')}</span><span class="soft num" style="white-space:nowrap">${mins(x.min)}</span></div>`).join('')||'<p class="soft">Finished sessions show up here.</p>'));tick();
+    put('p-flog',`<h2>Time saved</h2><p style="margin:6px 0 10px"><span class="big num">${mins(sum(d.focus))}</span><br><span class="soft small">today, ${mins(w)} in the last 7 days</span></p>`+([...d.focus].reverse().map(x=>`<div class="log" data-key="fo-${esc(x.id)}"><span style="overflow-wrap:anywhere">${esc(x.label||'Focus')}</span><span class="soft num" style="white-space:nowrap">${mins(x.min)}</span></div>`).join('')||'<p class="soft">Finished sessions show up here.</p>'));tick();
   }
   if(view==='journal'){
     $('jd').textContent=fmt(jk,{weekday:'long',month:'short',day:'numeric'});$('jnext').disabled=jk>=k;
@@ -425,7 +418,10 @@ const page=()=>{const p=meta().page;p==='auto'?delete document.documentElement.d
 function fillInputs(){page();const m=meta(),set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};set('jt',day(jk).journal);set('s-name',m.name);set('s-page',m.page);set('s-sky',m.sky);set('s-wt',m.wt);set('s-lead',m.lead);set('sl',day(TK()).sleep||0);$('s-snow').checked=m.snow;$('snd').checked=!!ls.get('pl-snd')}
 
 /* ---------- toast, dialogs ---------- */
-let tt;function toast(t,undo){const e=$('toast');e.innerHTML=`<span>${esc(t)}</span>`+(undo?'<button>Undo</button>':'<span style="width:8px"></span>');if(undo)e.lastChild.onclick=()=>{undo();e.hidden=true};e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?7000:3500)}
+let tt;function hideToast(x){const e=$('toast');clearTimeout(tt);if(e.hidden)return;const end=()=>{e.hidden=true;e.getAnimations().forEach(a=>a.cancel())};calm()?end():e.animate([{opacity:1},{opacity:0,transform:x?`translateX(${x}px)`:'translateY(14px)'}],{duration:M.fast,easing:M.out,fill:'forwards'}).onfinish=end}
+function toast(t,undo){const e=$('toast');e.getAnimations().forEach(a=>{a.onfinish=null;a.cancel()});e.innerHTML=`<span>${esc(t)}</span>`+(undo?'<button>Undo</button>':'<span style="width:8px"></span>');if(undo)e.lastChild.onclick=()=>{undo();hideToast()};e.hidden=false;enter(e,[{opacity:0,transform:'translateY(30px) scale(.94)'},{opacity:1,transform:'none'}]);clearTimeout(tt);tt=setTimeout(hideToast,undo?7000:3500)}
+{let x0=null;const e=$('toast');e.addEventListener('pointerdown',v=>{if(!v.target.closest('button')){x0=v.clientX;e.setPointerCapture(v.pointerId)}});e.addEventListener('pointermove',v=>{if(x0!=null)e.style.transform=`translateX(${v.clientX-x0}px)`});const up=v=>{if(x0==null)return;const d=v.clientX-x0;x0=null;e.style.transform='';if(Math.abs(d)>50)hideToast(d*2)};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
+addEventListener('invalid',e=>shake(e.target),true);
 let onSave;function ask(html,save,del){$('df').innerHTML=html+`<div class="row sp"><div class="row"><button class="go" type="submit">Save</button><button type="button" id="dx">Cancel</button></div>${del?'<button type="button" class="bare" id="dd">Delete</button>':''}</div>`;onSave=save;$('dx').onclick=()=>$('dlg').close();if(del)$('dd').onclick=()=>{$('dlg').close();del()};$('dlg').showModal()}
 $('df').addEventListener('submit',e=>{e.preventDefault();if(onSave()!==false)$('dlg').close()});
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
@@ -460,7 +456,7 @@ function preview(){const L=parsed(),k=TK();$('q').style.height='46px';if($('q').
 $('q').addEventListener('input',()=>{flips={};preview()});
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('quick').requestSubmit()}});
 $('quick').addEventListener('submit',e=>{e.preventDefault();const P=parsed(),X=P.filter(t=>t.kind);if(X.length){const T0=TK(),sp=X.filter(x=>x.kind==='spend').map(x=>({id:uid(),amt:x.amt,cat:guess(x.title),what:x.title}));change('d-'+T0,d=>{d.spend.push(...sp);X.forEach(x=>{if(x.kind==='sleep')d.sleep=x.amt;})});fillInputs();if(X.length===P.length){$('q').value='';flips={};preview();toast('Logged');return}}
-  const L=P.filter(t=>!t.kind).map(t=>({k:t.day,rep:t.rep,until:t.until||'',t:{id:uid(),title:t.title,time:t.time,dur:t.dur,done:false}}));if(!L.length){$('q').focus();return}
+  const L=P.filter(t=>!t.kind).map(t=>({k:t.day,rep:t.rep,until:t.until||'',t:{id:uid(),title:t.title,time:t.time,dur:t.dur,done:false}}));if(!L.length){shake($('quick'));$('q').focus();return}
   const one=L.filter(x=>!x.rep),rp=L.filter(x=>x.rep),ks=[...new Set(one.map(x=>x.k))],ids=L.map(x=>x.t.id);
   ks.forEach(k=>change('d-'+k,d=>{one.forEach(x=>x.k===k&&d.tasks.push(x.t))}));if(rp.length)change('meta',m=>{rp.forEach(x=>m.repeats.push({...x.t,days:x.rep,from:TK(),until:x.until}))});
   $('q').value='';flips={};preview();
@@ -478,7 +474,7 @@ const leftMs=()=>T?(T.left!=null?T.left:Math.max(0,T.end-Date.now())):len*6e4;
 const keep=()=>ls.set('pl-timer',T);
 function start(n){len=n;ls.set('pl-len',n);T={total:n*6e4,end:Date.now()+n*6e4,left:null,label:$('fl').value.trim()};keep();try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}draw()}
 function finish(auto){const ms=T.total-leftMs(),k=key(new Date(auto?T.end:Date.now())),min=Math.round(ms/6e4),x={id:uid(),label:$('fl').value.trim()||T.label,min};T=null;keep();if(min<1){toast('Under a minute, so nothing was saved');draw();return}
-  change('d-'+k,d=>{d.focus.push(x)});toast((auto?'Time is up. ':'')+mins(min)+' saved');
+  const win=reward($('clock'),'+'+Math.round(min/5));change('d-'+k,d=>{d.focus.push(x)});win();toast((auto?'Time is up. ':'')+mins(min)+' saved');
   if(auto&&$('snd').checked&&ac)try{[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.35;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.7)})}catch(e){}}
 function tick(){const l=leftMs(),s=Math.ceil(l/1000);if(T&&T.left==null&&l<=0){finish(true);return}
   $('clock').textContent=pad(Math.floor(s/60))+':'+pad(s%60);$('arc').setAttribute('stroke-dashoffset',T?578*(1-l/T.total):0);$('cl').textContent=!T?'Ready':T.left!=null?'Paused':'Focus time'}
@@ -527,7 +523,7 @@ function flurry(){const c=$('snow'),g=c.getContext('2d'),mo=new Date().getMonth(
   fl=Array.from({length:Math.min(110,Math.round(w*h/4200))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.9,p:Math.random()*6}));
   const step=t=>{raf=requestAnimationFrame(step);const dt=Math.min(50,t-lt);lt=t;g.clearRect(0,0,w,h);g.fillStyle='#fdfdfa';g.beginPath();
     for(const f of fl){f.y+=f.r*dt*.02;f.x+=Math.sin(t/1800+f.p)*dt*.009;if(f.y>h){f.y=-4;f.x=Math.random()*w}g.moveTo(f.x+f.r,f.y);g.arc(f.x,f.y,f.r,0,7)}g.fill()};raf=requestAnimationFrame(step)}
-addEventListener('resize',()=>{scene();flurry()});addEventListener('visibilitychange',flurry);still.addEventListener('change',flurry);
+addEventListener('resize',()=>{scene();flurry();navPill();document.querySelectorAll('.view.on .seg').forEach(x=>pill(x,x.querySelector('.sel,[aria-pressed=true]')))});addEventListener('visibilitychange',flurry);still.addEventListener('change',flurry);
 
 /* ---------- drag between days, shortcuts ---------- */
 let drag;const wkEl=$('p-week');
@@ -542,17 +538,19 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||$('dlg').open|
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset,k=a.k;
   if(a.go){location.hash=a.go}
-  else if(a.tick)change('d-'+k,d=>{if(a.rep){b.getAttribute('aria-pressed')!=='true'?d.rdone[a.tick]=true:delete d.rdone[a.tick];return}const t=d.tasks.find(x=>x.id===a.tick);if(t)t.done=b.getAttribute('aria-pressed')!=='true'}),((t,on)=>{if(t&&t.goal&&t.done===on)bump(t.goal,on?1:-1);if(on)ticket(b)})(day(k).tasks.find(x=>x.id===a.tick),b.getAttribute('aria-pressed')!=='true');
+  else if(a.stone)showStone(a.stone);
+  else if(a.tick){const on=b.getAttribute('aria-pressed')!=='true',win=reward(b,'+5'),t=day(k).tasks.find(x=>x.id===a.tick);
+    change('d-'+k,d=>{if(a.rep){on?d.rdone[a.tick]=true:delete d.rdone[a.tick];return}const x=d.tasks.find(y=>y.id===a.tick);if(x)x.done=on});if(t&&t.goal&&!a.rep)bump(t.goal,on?1:-1);on?win():unclear(k)}
   else if(a.task)taskDlg(k,a.task,!!a.rep);else if(a.newtask)taskDlg(a.newtask);
-  else if(a.hab){const on=b.getAttribute('aria-pressed')!=='true';change('d-'+k,d=>{on?d.habits[a.hab]=true:delete d.habits[a.hab]});if(on)ticket(b)}
+  else if(a.hab){const on=b.getAttribute('aria-pressed')!=='true',win=reward(b,'+10');change('d-'+k,d=>{on?d.habits[a.hab]=true:delete d.habits[a.hab]});on?win():unclear(k)}
   else if(a.wk!=null){wk=+a.wk?wk+ +a.wk:0;draw()}
   else if(a.goal!=null)goalDlg(a.goal);else if(a.gsug)goalDlg('',JSON.parse(a.gsug));
-  else if(a.step)bump(a.g,+a.step);
+  else if(a.step){bump(a.g,+a.step);if(+a.step>0)sparks(b,null,'',10)}
   else if(a.checkin)checkIn(a.checkin);else if(a.pact)pactDlg();else if(a.send)sendWeek(a.send);else if(a.remind)remind();
   else if(a.put){const g=meta().goals.find(x=>x.id===a.put);if(g){const t={id:uid(),title:g.title,time:null,dur:null,done:false,goal:g.id};change('d-'+TK(),d=>{d.tasks.push(t)});toast('On today. Checking it off adds to your goal.')}}
   else if(a.habit!=null)habitDlg(a.habit);else if(a.hsug)addHabit(a.hsug);
   else if(a.yr){yr+= +a.yr;draw()}
-  else if(a.newbook)bookDlg();else if(a.book)bookDlg(a.book);else if(a.page){const x=meta().books.find(y=>y.id===a.b);turn(a.b,x.at+ +a.page)}
+  else if(a.newbook)bookDlg();else if(a.book)bookDlg(a.book);else if(a.page){const x=meta().books.find(y=>y.id===a.b);turn(a.b,x.at+ +a.page);sparks(b,null,'',7)}
   else if(a.cat!=null)catDlg(a.cat);else if(a.count!=null)countDlg(a.count);else if(a.mo){mo0=Math.min(0,mo0+ +a.mo);draw()}
   else if(a.delexp){const x=day(k).spend.find(y=>y.id===a.delexp);change('d-'+k,d=>{d.spend=d.spend.filter(y=>y.id!==a.delexp)});toast('Expense deleted',()=>change('d-'+k,d=>{d.spend.push(x)}))}
   else if(a.delset){const q=TK(),x=day(q).gym.find(y=>y.id===a.delset);change('d-'+q,d=>{d.gym=d.gym.filter(y=>y.id!==a.delset)});toast('Set removed',()=>change('d-'+q,d=>{d.gym.push(x)}))}
@@ -575,6 +573,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // Phones keep the app open for days, so move to the new day when it wakes up.
 let today0=TK();const wake=()=>{if(document.hidden)return;const k=TK();if(k!==today0){if(jk===today0)jk=k;today0=k;fillInputs()}draw()};
 addEventListener('visibilitychange',wake);setInterval(()=>TK()!==today0&&wake(),20000);
+if(!ls.get('pl-kp'))ls.set('pl-kp',gotK().map(x=>x[0]));
 $('fl').value=(T&&T.label)||'';const moving=/^#move=/.test(location.hash);go(moving?'today':location.hash.slice(1));preview();flurry();if(moving)arrive();
 // Shared text and the app icon's shortcuts land in the writing line. Nothing is saved until you press Add.
 const qs=new URLSearchParams(location.search);if(qs.size||location.search){const x=[qs.get('title'),qs.get('text')].filter(Boolean).join(' ').slice(0,1000);history.replaceState(null,'',location.pathname+location.hash);if(x||qs.has('add')){go('today');$('q').value=x;preview();$('q').focus()}}
