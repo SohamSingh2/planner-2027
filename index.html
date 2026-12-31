@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2027 planner</title>
 <meta name="description" content="Type your day in one sentence. Track tasks, habits, goals, focus, workouts, sleep, books, spending and a journal. Works offline and keeps your data on your device.">
-<meta name="theme-color" content="#e6f0ec" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#12282b" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#e9f2fd" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b1626" media="(prefers-color-scheme:dark)">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Planner">
@@ -49,7 +49,7 @@
 <section class="view" id="v-focus">
  <div class="head"><h1>Focus</h1></div>
  <div class="foc"><div class="slab timer">
-  <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--tint)" stroke-width="13"/><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="url(#emb)" stroke-linecap="round" stroke-width="13" stroke-dasharray="578" stroke-dashoffset="0"/><defs><linearGradient id="emb"><stop stop-color="#ffcf80"/><stop offset=".55" stop-color="#f4765a"/><stop offset="1" stop-color="#e0679a"/></linearGradient></defs></svg><div><span id="clock" class="num">25:00</span><span id="cl" class="soft small">Ready</span></div></div>
+  <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="var(--tint)" stroke-width="13"/><circle id="arc" cx="100" cy="100" r="92" fill="none" stroke="url(#emb)" stroke-linecap="round" stroke-width="13" stroke-dasharray="578" stroke-dashoffset="0"/><defs><linearGradient id="emb"><stop stop-color="var(--g1)"/><stop offset=".55" stop-color="var(--g2)"/><stop offset="1" stop-color="var(--g3)"/></linearGradient></defs></svg><div><span id="clock" class="num">25:00</span><span id="cl" class="soft small">Ready</span></div></div>
   <div id="p-tset" class="row center seg"></div>
   <input id="fl" aria-label="What are you working on?" placeholder="What are you working on?" maxlength="80" list="fopts" style="max-width:380px"><datalist id="fopts"></datalist>
   <div id="p-tctl" class="row center"></div>
@@ -77,9 +77,10 @@
 <section class="view" id="v-more"><div class="head"><h1>More</h1></div><div class="tiles" id="p-more"></div></section>
 <section class="view" id="v-setup">
  <div class="head"><h1>Setup</h1><button data-go="today">Done</button></div>
+ <div class="panel setup" id="colors"><div><h2 id="thl">Colors</h2><div class="themes" id="p-themes" role="radiogroup" aria-labelledby="thl"></div></div></div>
  <div class="panel setup">
   <label>Your first name<input id="s-name" data-set="name" maxlength="30" autocomplete="off"></label>
-  <label>Page color<select id="s-page" data-set="page"><option value="auto">Match my device</option><option value="light">White paper</option><option value="dark">Blue paper</option></select></label>
+  <label>Light or dark<select id="s-page" data-set="page"><option value="auto">Match my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label>
   <label>Gym weight unit<select id="s-wt" data-set="wt"><option value="lb">Pounds (lb)</option><option value="kg">Kilograms (kg)</option></select></label>
   <label>Picture<select id="s-sky" data-set="sky"><option value="auto">Follows the time of day</option><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
   <label class="check"><input type="checkbox" role="switch" id="s-snow"> Snow from December to February</label>
@@ -171,11 +172,11 @@ const mins=n=>n<60?n+' min':Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'');
 
 /* ---------- storage: account database when published, this browser otherwise ---------- */
 let docs={};
-const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',lead:10,cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{},stone:false};
+const blank=id=>id==='meta'?{name:'',page:'auto',pact:{buddy:'',stake:'',day:0,since:''},checks:[],habits:[],goals:[],repeats:[],sky:'auto',snow:true,books:[],counts:[],wt:'lb',theme:'alpine',lead:10,cats:[['food','Food'],['fun','Fun'],['ride','Transport'],['school','School'],['other','Other']].map(c=>({id:c[0],name:c[1],limit:0}))}:{sleep:0,pages:0,gym:[],spend:[],tasks:[],goals:{},habits:{},journal:'',mood:'',focus:[],rdone:{},skip:{},stone:false};
 // Anything read from storage, a backup or a link is reshaped here before the page uses it.
 const okDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x),str=(x,n)=>typeof x==='string'||typeof x==='number'?String(x).slice(0,n):'',num=(x,d)=>x!==null&&x!==''&&isFinite(x)?+x:d,cid=x=>str(x,40).replace(/[^\w-]/g,'')||uid(),arr=x=>Array.isArray(x)?x.filter(y=>y&&typeof y==='object'):[],flags=x=>Object.fromEntries(Object.keys(x&&typeof x==='object'?x:{}).filter(i=>/^[\w-]+$/.test(i)&&x[i]).map(i=>[i,true]));
 const task=t=>({id:cid(t.id),title:str(t.title,140)||'Task',time:num(t.time,null),dur:num(t.dur,null),done:!!t.done,...(t.goal?{goal:cid(t.goal)}:{})});
-function clean(id,d){return id==='meta'?{name:str(d.name,30),page:['light','dark'].includes(d.page)?d.page:'auto',pact:{buddy:str(d.pact?.buddy,40),stake:str(d.pact?.stake,100),day:[0,1,2,3,4,5,6].includes(d.pact?.day)?d.pact.day:0,since:okDay(d.pact?.since)?d.pact.since:''},checks:arr(d.checks).filter(c=>okDay(c.week)).slice(-80).map(c=>({week:c.week,kept:!!c.kept,block:str(c.block,500),next:str(c.next,500)})),sky:['dawn','day','dusk','night'].includes(d.sky)?d.sky:'auto',snow:d.snow!==false,wt:d.wt==='kg'?'kg':'lb',lead:[0,5,10,30,60].includes(+(d.lead??10))?+(d.lead??10):10,counts:arr(d.counts).filter(c=>okDay(c.date)).map(c=>({id:cid(c.id),title:str(c.title,60),date:c.date})),
+function clean(id,d){return id==='meta'?{name:str(d.name,30),page:['light','dark'].includes(d.page)?d.page:'auto',pact:{buddy:str(d.pact?.buddy,40),stake:str(d.pact?.stake,100),day:[0,1,2,3,4,5,6].includes(d.pact?.day)?d.pact.day:0,since:okDay(d.pact?.since)?d.pact.since:''},checks:arr(d.checks).filter(c=>okDay(c.week)).slice(-80).map(c=>({week:c.week,kept:!!c.kept,block:str(c.block,500),next:str(c.next,500)})),sky:['dawn','day','dusk','night'].includes(d.sky)?d.sky:'auto',snow:d.snow!==false,wt:d.wt==='kg'?'kg':'lb',theme:Object.hasOwn(THEMES,d.theme)?d.theme:'alpine',lead:[0,5,10,30,60].includes(+(d.lead??10))?+(d.lead??10):10,counts:arr(d.counts).filter(c=>okDay(c.date)).map(c=>({id:cid(c.id),title:str(c.title,60),date:c.date})),
     books:arr(d.books).map(b=>({id:cid(b.id),title:str(b.title,120)||'Book',author:str(b.author,80),pages:Math.max(1,num(b.pages,1)),at:num(b.at,0),done:okDay(b.done)?b.done:'',note:str(b.note,4000)})),
     ...(Array.isArray(d.cats)&&d.cats.length?{cats:arr(d.cats).map(c=>({id:cid(c.id),name:str(c.name,30)||'Other',limit:num(c.limit,0)}))}:{}),
     habits:arr(d.habits).map(h=>({id:cid(h.id),name:str(h.name,60)})),goals:arr(d.goals).map(g=>({id:cid(g.id),title:str(g.title,80),target:num(g.target,1)||1,unit:str(g.unit,20),step:num(g.step,1)||1,done:num(g.done,0),due:okDay(g.due)?g.due:'',start:okDay(g.start)?g.start:'2026-12-28'})),
@@ -195,7 +196,7 @@ const tasksOf=k=>{const d=day(k),w=from(k).getDay();return d.tasks.concat(meta()
 /* ---------- scene ---------- */
 let phase='';
 function scene(){
-  const h=new Date().getHours()+new Date().getMinutes()/60,sky=meta().sky,p=sky!=='auto'?sky:h<5.5||h>=20?'night':h<8.5?'dawn':h<16.5?'day':'dusk',thin=innerWidth<620;if(p+thin===phase)return;phase=p+thin;$('scene').setAttribute('viewBox',thin?'470 0 420 420':'0 0 1200 420');$('scene').innerHTML=lakeScene(p);
+  const h=new Date().getHours()+new Date().getMinutes()/60,sky=meta().sky,p=sky!=='auto'?sky:h<5.5||h>=20?'night':h<8.5?'dawn':h<16.5?'day':'dusk',thin=innerWidth<620;const th=meta().theme;if(p+thin+th===phase)return;phase=p+thin+th;$('scene').setAttribute('viewBox',thin?'385 36 610 384':'0 0 1200 420');$('scene').innerHTML=lakeScene(p,th);
 }
 
 /* ---------- views ---------- */
@@ -227,7 +228,7 @@ const usd=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFraction
 const allDays=()=>Object.keys(docs).filter(i=>i[0]==='d').map(i=>i.slice(2)).sort();
 const last7=()=>Array.from({length:7},(_,i)=>plus(TK(),i-6)),bars=(ks,f,lab)=>{const v=ks.map(f),mx=Math.max(...v,1);return `<div class="fb">${v.map(n=>`<div title="${lab(n)}"><i class="${n?'':'z'}" style="height:${n/mx*100}%"></i></div>`).join('')}${ks.map(x=>`<span>${fmt(x,{weekday:'narrow'})}</span>`).join('')}</div>`};
 const setT=(g,u)=>g.w?`${+g.w} ${u} × ${+g.r}`:`${+g.r} reps`;
-const BC=['#2c736a','#b8483a','#4a5d8a','#174c50','#8e3f5e','#9a5a26','#6a4a78','#3f6b45'],hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const BC=['#2f5fae','#b8483a','#4a5d8a','#1f7a6d','#8e3f5e','#9a5a26','#6a4a9a','#3f6b45'],hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function xp(){let n=0;for(const k of allDays()){const d=day(k);n+=5*(d.tasks.filter(t=>t.done).length+Object.keys(d.rdone).length)+10*Object.keys(d.habits).length+d.focus.reduce((a,x)=>a+x.min,0)/5+(d.journal?10:0)+(d.gym.length?15:0)+d.pages/5+(d.stone?20:0)}return Math.floor(n)}
 function treeSvg(lv,part){let q=11;const R=()=>(q=(q*16807)%2147483647)/2147483647,dep=Math.min(8,3+Math.ceil(lv/2)),L=34+Math.min(lv,12)*2.6,tips=[];let o='';
   (function b(x,y,a,l,d){const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;o+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${X.toFixed(1)} ${Y.toFixed(1)}" stroke="#8f5a49" stroke-width="${(1+d*1.55).toFixed(1)}"/>`;if(d<=1){tips.push([X,Y]);return}b(X,Y,a-.28-R()*.28,l*(.74+R()*.12),d-1);b(X,Y,a+.28+R()*.28,l*(.74+R()*.12),d-1)})(180,262,-Math.PI/2,L,dep);
@@ -344,12 +345,13 @@ function more(now,k,d,m){
     put('tree',`<div class="row sp"><h2>Your tree</h2><span class="soft small">Level ${lv}</span></div>${treeSvg(lv,n/(lv*100))}<div class="meter"><i style="width:${n/lv}%"></i></div><p class="soft small">${lv*100-n} points to level ${lv+1}. Tasks, habits, focus, reading, workouts and journaling all help it grow, and blossoms show how close you are.</p>`);
     const W=last7(),A=f=>W.reduce((a,x)=>a+f(day(x)),0),c1=x=>Math.min(1,x),T7=W.flatMap(tasksOf),B=[
       ['Body','var(--accent)',(c1(A(x=>c1(x.sleep/8))/7)+c1(A(x=>x.gym.length?1:0)/3))/2,'8 hours of sleep a night and 3 workouts'],
-      ['Mind','var(--glow)',(c1(A(x=>x.pages)/70)+c1(A(x=>x.journal?1:0)/4)+c1(A(x=>x.focus.reduce((a,y)=>a+y.min,0))/150))/3,'70 pages, 4 entries, 150 focus min'],
-      ['Life','#6bb5a2',((T7.length?T7.filter(t=>t.done).length/T7.length:0)+(m.habits.length?c1(A(x=>m.habits.filter(h=>x.habits[h.id]).length)/m.habits.length/7):0))/2,'tasks and habits done']];
+      ['Mind','var(--g3)',(c1(A(x=>x.pages)/70)+c1(A(x=>x.journal?1:0)/4)+c1(A(x=>x.focus.reduce((a,y)=>a+y.min,0))/150))/3,'70 pages, 4 entries, 150 focus min'],
+      ['Life','var(--g1)',((T7.length?T7.filter(t=>t.done).length/T7.length:0)+(m.habits.length?c1(A(x=>m.habits.filter(h=>x.habits[h.id]).length)/m.habits.length/7):0))/2,'tasks and habits done']];
     put('p-bal',`<h2>Life balance</h2><p class="soft small" style="margin-bottom:12px">Your last 7 days</p><div class="rings"><svg viewBox="0 0 150 150" aria-hidden="true">${B.map((b,i)=>{const R=66-i*18,C=2*Math.PI*R;return `<circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--tint)" stroke-width="13"/>${b[2]>.005?`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${b[1]}" stroke-width="13" stroke-dasharray="${(C*b[2]).toFixed(1)} ${C.toFixed(1)}"/>`:''}`}).join('')}</svg><div>${B.map(b=>`<p style="--c:${b[1]}"><span>${b[0]}</span><b class="num" style="font-weight:750">${Math.round(b[2]*100)}%</b></p>`).join('')}</div></div>${B.map(b=>`<p class="soft small">${b[0]}: ${b[3]}</p>`).join('')}`);
     put('p-br',br?'<button id="bst">Stop</button>':[1,3,5].map(n=>`<button id="b${n}" data-breath="${n}">${n} min</button>`).join(''));
   }
-  if(view==='more')put('p-more',['goals','journal','body','books','money','grow','setup'].map(v=>`<a class="panel" href="#${v}"><svg viewBox="0 0 24 24">${I[v]||'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>'}</svg><span>${cap(v)}<br><span class="soft small">${{goals:'Targets and countdowns',journal:'Daily entries',body:'Gym log and sleep',books:'Your bookshelf',money:'Spending and budget',grow:'Mantel, tree, breathe',setup:'Name, sky, backups'}[v]}</span></span></a>`).join(''));
+  if(view==='setup')put('p-themes',Object.keys(THEMES).map(t=>`<button id="th-${t}" role="radio" data-theme="${t}" aria-checked="${m.theme===t}">${swatch(t)}${THEMES[t][0]}</button>`).join(''));
+  if(view==='more')put('p-more',['goals','journal','body','books','money','grow','setup'].map(v=>`<a class="panel" href="#${v}"><svg viewBox="0 0 24 24">${I[v]||'<path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/>'}</svg><span>${cap(v)}<br><span class="soft small">${{goals:'Targets and countdowns',journal:'Daily entries',body:'Gym log and sleep',books:'Your bookshelf',money:'Spending and budget',grow:'Mantel, tree, breathe',setup:'Colors, name, backups'}[v]}</span></span></a>`).join(''));
 }
 function month(K){const list=[],by={};let sum=0;for(const x of allDays())if(x.startsWith(K))for(const e of day(x).spend){list.unshift([x,e]);by[e.cat]=(by[e.cat]||0)+e.amt;sum+=e.amt}return{list,by,sum}}
 const guess=w=>{const C=meta().cats,t=w.toLowerCase(),f=C.find(c=>t.includes(c.name.toLowerCase()));if(f)return f.id;const g=/lunch|dinner|breakfast|coffee|food|grocer|pizza|snack|boba|chipotle/.test(t)?'food':/uber|lyft|gas|bus|train|parking|flight/.test(t)?'ride':/movie|game|concert|ticket|spotify|party/.test(t)?'fun':/book|supplies|tuition|class|print/.test(t)?'school':'other';return(C.find(c=>c.id===g)||C[C.length-1]).id};
@@ -414,7 +416,9 @@ function draw(){
     put('p-entries',E.map(i=>`<button class="entry" id="j${i}" data-open="${i.slice(2)}">${fmt(i.slice(2),{month:'short',day:'numeric',year:'numeric'})}${docs[i].mood?', '+esc(docs[i].mood.toLowerCase()):''}<span>${esc(docs[i].journal.slice(0,200))}</span></button>`).join('')||`<p class="soft">${s?'No entry matches that.':'Past entries collect here.'}</p>`);
   }
 }
-const page=()=>{const p=meta().page;p==='auto'?delete document.documentElement.dataset.page:document.documentElement.dataset.page=p};
+const page=()=>{const m=meta(),R=document.documentElement;m.page==='auto'?delete R.dataset.page:R.dataset.page=m.page;R.dataset.theme=m.theme;const c=getComputedStyle(R).backgroundColor;document.querySelectorAll('[name=theme-color]').forEach(e=>{e.content=c})};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',page);
+function paint(t){const go=()=>{change('meta',m=>{m.theme=t});page()};document.startViewTransition&&!calm()?document.startViewTransition(go):go()}
 function fillInputs(){page();const m=meta(),set=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};set('jt',day(jk).journal);set('s-name',m.name);set('s-page',m.page);set('s-sky',m.sky);set('s-wt',m.wt);set('s-lead',m.lead);set('sl',day(TK()).sleep||0);$('s-snow').checked=m.snow;$('snd').checked=!!ls.get('pl-snd')}
 
 /* ---------- toast, dialogs ---------- */
@@ -538,6 +542,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||$('dlg').open|
 /* ---------- clicks ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset,k=a.k;
   if(a.go){location.hash=a.go}
+  else if(a.theme)paint(a.theme)
   else if(a.stone)showStone(a.stone);
   else if(a.tick){const on=b.getAttribute('aria-pressed')!=='true',win=reward(b,'+5'),t=day(k).tasks.find(x=>x.id===a.tick);
     change('d-'+k,d=>{if(a.rep){on?d.rdone[a.tick]=true:delete d.rdone[a.tick];return}const x=d.tasks.find(y=>y.id===a.tick);if(x)x.done=on});if(t&&t.goal&&!a.rep)bump(t.goal,on?1:-1);on?win():unclear(k)}
