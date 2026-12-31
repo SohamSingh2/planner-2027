@@ -1,5 +1,5 @@
 // Network first, so updates arrive right away. The saved copy covers offline use and slow connections.
-const C = 'planner-v7', FILES = ['./', 'index.html', 'style.css', 'motion.js', 'art.js', 'caprasimo.woff2', 'schibsted-grotesk.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'], WAIT = 2500;
+const C = 'planner-v8', FILES = ['./', 'index.html', 'style.css', 'motion.js', 'art.js', 'caprasimo.woff2', 'schibsted-grotesk.woff2', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png'], WAIT = 2500;
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('planner-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

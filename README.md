@@ -14,6 +14,10 @@ To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 - Give a habit its own days, and other days won't break its streak.
 - From 7 PM, Today offers to close the day: move what is left, note one good thing, plan tomorrow.
 
+- Tap a day on Today to see it, add to it, reorder it, or drag a task to another day.
+- Google Calendar: open Settings and choose Set it up. The planner reads events through a script in your own Google account.
+- Grow has a monthly recap to share, and things for the cabin that unlock as you level up.
+
 ## On your phone
 
 Open https://sohamsingh2.github.io/planner-2027/ and tap "Show me how" for the home screen steps. It works offline after the first visit.

@@ -6,6 +6,9 @@ const M = {
 const calmQ = matchMedia('(prefers-reduced-motion:reduce)'), calm = () => calmQ.matches;
 const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p) } catch (e) {} };
 
+// An open dialog covers everything outside it, so floating pieces go inside the top one.
+const layer = () => [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+
 /* ---------- entrances ---------- */
 const enter = (el, frames, i, o) => calm() ? el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: M.fast }) : el.animate(frames, { duration: M.slow, easing: M.smooth, delay: Math.min((i || 0) * M.stagger, M.cascade), fill: 'backwards', ...o });
 const rise = (el, i) => enter(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], i);
@@ -77,7 +80,7 @@ function render(e, html, quiet) {
   patch(e, t.content, fresh, gone); if (!go) return;
   gone.filter(([x]) => x.matches(ROW)).slice(0, 6).forEach(([x, r]) => {
     if (!r.height || r.bottom < 0 || r.top > innerHeight) return; const g = x.cloneNode(true); g.removeAttribute('id'); g.classList.add('ghost'); g.inert = true;
-    Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0 }); document.body.append(g);
+    Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', margin: 0 }); layer().append(g);
     g.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(28px)' }], { duration: M.fast, easing: M.out, fill: 'forwards' }).onfinish = () => g.remove();
   });
   was.forEach(([x, r]) => { if (!x.isConnected) return; const q = x.getBoundingClientRect(), dx = r.left - q.left, dy = r.top - q.top; if (Math.abs(dx) + Math.abs(dy) > 1) x.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: M.slow, easing: M.smooth }) });
@@ -100,12 +103,12 @@ function sparks(from, to, label, n) {
   const a = from.getBoundingClientRect(), x = a.left + Math.min(a.width / 2, 40), y = a.top + a.height / 2;
   const r = to && to.offsetHeight ? to.getBoundingClientRect() : null, seen = r && r.bottom > 0 && r.top < innerHeight;
   for (let i = 0; i < (n || 12); i++) {
-    const s = document.createElement('i'); s.className = 'spark s' + i % 3; s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.append(s);
+    const s = document.createElement('i'); s.className = 'spark s' + i % 3; s.style.left = x + 'px'; s.style.top = y + 'px'; layer().append(s);
     const t = i / (n || 12) * 6.283 + Math.random(), d = 26 + Math.random() * 38, bx = Math.cos(t) * d, by = Math.sin(t) * d;
     const ex = seen ? r.left + r.width / 2 - x + Math.random() * 24 - 12 : bx * 1.7, ey = seen ? r.top + r.height * .7 - y : by * 1.7 + 50;
     s.animate([{ transform: 'translate(0,0) scale(.3)', opacity: 1 }, { transform: `translate(${bx}px,${by}px) scale(1)`, opacity: 1, offset: .35, easing: 'cubic-bezier(.5,0,.7,.4)' }, { transform: `translate(${ex}px,${ey}px) scale(${seen ? .5 : .1})`, opacity: seen ? .9 : 0 }], { duration: M.story + Math.random() * 160, easing: M.snappy, fill: 'forwards' }).onfinish = () => s.remove();
   }
-  if (label) { const e = document.createElement('div'); e.className = 'fly'; e.textContent = label; e.style.left = Math.max(10, Math.min(x - 10, innerWidth - 120)) + 'px'; e.style.top = y - 44 + 'px'; document.body.append(e);
+  if (label) { const e = document.createElement('div'); e.className = 'fly'; e.textContent = label; e.style.left = Math.max(10, Math.min(x - 10, innerWidth - 120)) + 'px'; e.style.top = y - 44 + 'px'; layer().append(e);
     e.animate([{ opacity: 0, transform: 'translateY(12px) scale(.7)' }, { opacity: 1, transform: 'none', offset: .25 }, { opacity: 1, transform: 'translateY(-6px)', offset: .7 }, { opacity: 0, transform: 'translateY(-20px)' }], { duration: 1100, easing: M.smooth }).onfinish = () => e.remove() }
   if (seen) setTimeout(() => to.animate([{ transform: 'none' }, { transform: 'scale(1.16,1.24)' }, { transform: 'none' }], { duration: M.slow, easing: M.bouncy }), M.story - 60);
 }
