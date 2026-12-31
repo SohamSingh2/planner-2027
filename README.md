@@ -8,6 +8,12 @@ There is no server and no build step. `index.html` is the app, `style.css` holds
 
 To run it locally: `python3 -m http.server`, then open http://localhost:8000.
 
+## Everyday shortcuts
+
+- Swipe a task right to finish it, left to move it to tomorrow.
+- Give a habit its own days, and other days won't break its streak.
+- From 7 PM, Today offers to close the day: move what is left, note one good thing, plan tomorrow.
+
 ## On your phone
 
 Open https://sohamsingh2.github.io/planner-2027/ and tap "Show me how" for the home screen steps. It works offline after the first visit.
