@@ -112,3 +112,35 @@ function sparks(from, to, label, n) {
     e.animate([{ opacity: 0, transform: 'translateY(12px) scale(.7)' }, { opacity: 1, transform: 'none', offset: .25 }, { opacity: 1, transform: 'translateY(-6px)', offset: .7 }, { opacity: 0, transform: 'translateY(-20px)' }], { duration: 1100, easing: M.smooth }).onfinish = () => e.remove() }
   if (seen) setTimeout(() => to.animate([{ transform: 'none' }, { transform: 'scale(1.16,1.24)' }, { transform: 'none' }], { duration: M.slow, easing: M.bouncy }), M.story - 60);
 }
+
+/* ---------- tab bar: a drop that stretches toward where it is going, and can be dragged ---------- */
+// Each edge is its own spring. The edge in front is stiffer than the one behind, which is what makes it stretch.
+function liquid(box, pick) {
+  const p = document.createElement('i'); p.className = 'pill'; p.setAttribute('aria-hidden', 'true'); p.style.opacity = 0; box.prepend(p);
+  const E = ['l', 't', 'r', 'b'], at = {}, v = { l: 0, t: 0, r: 0, b: 0 }; let goal = null, raf = 0, last = 0, drag = null, slid = 0;
+  const rect = a => ({ l: a.offsetLeft, t: a.offsetTop, r: a.offsetLeft + a.offsetWidth, b: a.offsetTop + a.offsetHeight });
+  const paint = () => { p.style.width = Math.max(8, at.r - at.l) + 'px'; p.style.height = Math.max(8, at.b - at.t) + 'px'; p.style.transform = `translate(${at.l}px,${at.t}px)`; p.style.opacity = 1 };
+  const jump = () => { cancelAnimationFrame(raf); raf = 0; for (const e of E) { at[e] = goal[e]; v[e] = 0 } paint() };
+  const step = now => {
+    let dt = Math.min(.032, (now - last) / 1000 || .016); last = now; let busy = false;
+    const dx = goal.l + goal.r - at.l - at.r, dy = goal.t + goal.b - at.t - at.b, lead = { l: dx < 0, r: dx > 0, t: dy < 0, b: dy > 0 };
+    for (let n = 0; n < 4; n++) for (const e of E) { const k = lead[e] ? 420 : 190, c = lead[e] ? 32 : 23; v[e] += (k * (goal[e] - at[e]) - c * v[e]) * dt / 4; at[e] += v[e] * dt / 4 }
+    for (const e of E) if (Math.abs(goal[e] - at[e]) > .2 || Math.abs(v[e]) > 4) busy = true;
+    if (busy) { paint(); raf = requestAnimationFrame(step) } else jump();
+  };
+  const to = (g, snap) => { const first = !goal; goal = g; if (first || snap || calm()) return jump(); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step) } };
+  const tabs = () => [...box.querySelectorAll('a')].filter(a => a.offsetWidth), current = () => tabs().find(a => a.hasAttribute('aria-current'));
+  const settle = snap => { const a = current(); if (a) to(rect(a), snap); else { p.style.opacity = 0; goal = null } };
+  const over = a => tabs().forEach(x => x.classList.toggle('over', x === a));
+  box.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || getComputedStyle(box).flexDirection !== 'row') return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false, a: null } });
+  addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; if (!drag.on) { if (Math.abs(e.clientX - drag.x) < 9) return; drag.on = true; box.classList.add('sliding') }
+    const T = tabs(), b = box.getBoundingClientRect(), w = T[0].offsetWidth, x = Math.max(T[0].offsetLeft + w / 2, Math.min(T[T.length - 1].offsetLeft + w / 2, e.clientX - b.left)), y = rect(T[0]);
+    const a = T.reduce((m, q) => Math.abs(q.offsetLeft + w / 2 - x) < Math.abs(m.offsetLeft + w / 2 - x) ? q : m);
+    if (a !== drag.a) { if (drag.a) buzz(8); drag.a = a; over(a) } to({ l: x - w / 2 - 4, r: x + w / 2 + 4, t: y.t - 3, b: y.b + 3 });
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (!d.on) return; slid = Date.now(); box.classList.remove('sliding'); over(null); if (e.type === 'pointerup' && d.a && d.a !== current()) pick(d.a); else settle() };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  box.addEventListener('click', e => { if (e.isTrusted && Date.now() - slid < 350) { e.preventDefault(); e.stopPropagation() } }, true);
+  return settle;
+}

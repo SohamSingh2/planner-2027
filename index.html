@@ -18,6 +18,7 @@
   <div class="sheet"><p id="wd"></p><div class="disp num" id="dn"></div><p id="my"></p></div><div id="garden" role="group" aria-label="Habit garden"></div>
   <button class="gear" data-go="setup" aria-label="Setup"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.500" cy="7" r="2.500"/><circle cx="8.500" cy="17" r="2.500"/></svg></button></div>
  <div class="hello"><h1 id="hi">Good day</h1><p id="nx" class="word"></p></div>
+ <div class="panel" id="p-feel"></div>
  <form id="quick"><textarea id="q" rows="1" aria-label="Type your day in one sentence" placeholder="Type your day"></textarea><button type="button" id="mic" hidden aria-label="Speak your day" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0013 0M12 18v3"/></svg></button><button class="go" id="qgo">Add</button></form>
  <div id="pre" aria-live="polite"></div>
  <div class="nudge yel" id="tip" hidden><p>Add this to your home screen so it opens like an app and keeps your data.</p><div class="row"><button id="how">Show me how</button><button class="bare" id="tipx">Hide</button></div></div>
@@ -25,7 +26,7 @@
    <div id="hearth" class="slab"><div><div id="moves"><span class="big" id="roll" aria-hidden="true">0</span><p id="mvt" aria-live="polite"></p></div><div id="stubs" aria-hidden="true"></div></div><div id="fire"></div><div id="p-lv"></div></div>
    <div class="panel" id="p-tasks"></div></div>
   <div class="side"><div class="panel" id="p-habits"></div><div class="slab" id="p-focus"></div></div></div>
- <div class="dash"><div class="panel" id="p-feel"></div><div class="panel" id="p-read"></div><div class="panel" id="p-spent"></div></div>
+ <div class="dash"><div class="panel" id="p-read"></div><div class="panel" id="p-spent"></div></div>
  <div class="panel" id="strip" role="group" aria-label="Next 7 days"></div>
 </section>
 
@@ -204,11 +205,11 @@ function scene(){
 
 /* ---------- views ---------- */
 const I={today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M6 6l1 1m10 10 1 1M6 18l1-1M17 7l1-1"/>',week:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4m6-4v4"/>',habits:'<circle cx="12" cy="8" r="2.500"/><path d="M12 5.500a3 3 0 115 2 3 3 0 01-3 4.500 3 3 0 01-4 0 3 3 0 01-3-4.500 3 3 0 115-2zM12 13v8m0-2c3 0 4-1 5-3"/>',focus:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 2M10 3h4"/>',body:'<path d="M7 7v10M4 9v6M17 7v10m3-8v6M7 12h10"/>',books:'<path d="M5 4h4v16H5zM9 6h4v14H9zM14 7l4-1 3 13-4 1z"/>',money:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M15 15h3"/>',goals:'<path d="M3 19l6-10 4 6 2-3 6 7zM9 9V4l4 1.500L9 7"/>',journal:'<path d="M6 4h12v16H6zM9 4v16m3-11h3"/>',grow:'<path d="M12 21v-9M12 14c-5 0-7-3-7-7 5 0 7 3 7 7zM12 12c0-4 2-7 7-7 0 5-3 7-7 7z"/>',more:'<circle cx="5" cy="12" r="1.500"/><circle cx="12" cy="12" r="1.500"/><circle cx="19" cy="12" r="1.500"/>'},cap=v=>v[0].toUpperCase()+v.slice(1),MAIN=['today','week','habits','focus','more'];
-$('nav').innerHTML=Object.keys(I).map(v=>`<a href="#${v}" id="n-${v}" class="${MAIN.includes(v)?'':'x'}"><svg viewBox="0 0 24 24">${I[v]}</svg>${cap(v)}</a>`).join('');
-const navPill=()=>pill($('nav'),[...$('nav').querySelectorAll('[aria-current]')].find(x=>x.offsetWidth));document.fonts.ready.then(navPill);
+$('nav').innerHTML=Object.keys(I).map(v=>`<a href="#${v}" id="n-${v}" class="${MAIN.includes(v)?'':'x'}" draggable="false"><svg viewBox="0 0 24 24">${I[v]}</svg>${cap(v)}</a>`).join('');
+const navPill=liquid($('nav'),a=>{location.hash=a.hash});document.fonts.ready.then(()=>navPill(true));
 let opening=false,view='today',wk=0,jk=TK(),yr=Math.max(2027,new Date().getFullYear()),flips={};
 const ORD=[...Object.keys(I),'setup'];
-function go(v){const was=view;view=I[v]||v==='setup'?v:'today';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+view));Object.keys(I).forEach(k=>k===view||(k==='more'&&!MAIN.includes(view))?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current'));opening=true;fillInputs();draw();opening=false;flurry();navPill();openView($('v-'+view),ORD.indexOf(view)<ORD.indexOf(was)?-1:1)}
+function go(v){const was=view;view=I[v]||v==='setup'?v:'today';document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+view));Object.keys(I).forEach(k=>k===view||(k==='more'&&!MAIN.includes(view))?$('n-'+k).setAttribute('aria-current','page'):$('n-'+k).removeAttribute('aria-current'));navPill();opening=true;fillInputs();draw();opening=false;flurry();openView($('v-'+view),ORD.indexOf(view)<ORD.indexOf(was)?-1:1)}
 addEventListener('hashchange',async()=>{if(await arrive())go('today');else go(location.hash.slice(1));scrollTo(0,0)});
 const put=(id,h)=>{const e=$(id);if(e._h===h)return;const f=document.activeElement,fid=e.contains(f)&&f.id,first=e._h===undefined;e._h=h;first?e.innerHTML=h:render(e,h,opening);if(fid&&$(fid)&&document.activeElement!==$(fid))$(fid).focus({preventScroll:true});e.querySelectorAll('.seg').forEach(x=>pill(x,x.querySelector('[aria-pressed=true]')));if(e.classList.contains('seg'))pill(e,e.querySelector('.sel'))};
 const order=a=>[...a].sort((x,y)=>(x.time??9999)-(y.time??9999));
@@ -646,7 +647,7 @@ function flurry(){const c=$('snow'),g=c.getContext('2d'),mo=new Date().getMonth(
   fl=Array.from({length:Math.min(110,Math.round(w*h/4200))},()=>({x:Math.random()*w,y:Math.random()*h,r:.7+Math.random()*1.9,p:Math.random()*6}));
   const step=t=>{raf=requestAnimationFrame(step);const dt=Math.min(50,t-lt);lt=t;g.clearRect(0,0,w,h);g.fillStyle='#fdfdfa';g.beginPath();
     for(const f of fl){f.y+=f.r*dt*.02;f.x+=Math.sin(t/1800+f.p)*dt*.009;if(f.y>h){f.y=-4;f.x=Math.random()*w}g.moveTo(f.x+f.r,f.y);g.arc(f.x,f.y,f.r,0,7)}g.fill()};raf=requestAnimationFrame(step)}
-addEventListener('resize',()=>{scene();flurry();navPill();document.querySelectorAll('.view.on .seg').forEach(x=>pill(x,x.querySelector('.sel,[aria-pressed=true]')))});addEventListener('visibilitychange',flurry);still.addEventListener('change',flurry);
+addEventListener('resize',()=>{scene();flurry();navPill(true);document.querySelectorAll('.view.on .seg').forEach(x=>pill(x,x.querySelector('.sel,[aria-pressed=true]')))});addEventListener('visibilitychange',flurry);still.addEventListener('change',flurry);
 
 /* ---------- drag between days, shortcuts ---------- */
 let drag;const wkEl=$('p-week');
