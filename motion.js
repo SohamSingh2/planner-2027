@@ -144,3 +144,4 @@ function liquid(box, pick) {
   box.addEventListener('click', e => { if (e.isTrusted && Date.now() - slid < 350) { e.preventDefault(); e.stopPropagation() } }, true);
   return settle;
 }
+window.V_MOTION = 10;

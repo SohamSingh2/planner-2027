@@ -4,7 +4,7 @@
 <title>2027 planner</title>
 <meta name="description" content="Type your day in one sentence. Track tasks, habits, goals, focus, workouts, sleep, books, spending and a journal. Works offline and keeps your data on your device.">
 <meta name="theme-color" content="#e9f2fd" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0b1626" media="(prefers-color-scheme:dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Planner">
 <link rel="canonical" href="https://sohamsingh2.github.io/planner-2027/">
@@ -100,7 +100,13 @@
 <dialog id="sheet" aria-labelledby="sht"><div id="p-sheet"></div><form id="shq"><input id="shi" maxlength="300" aria-label="Add to this day" placeholder="Add to this day" autocomplete="off"><button class="go">Add</button></form></dialog><dialog id="recap" aria-labelledby="rct"><div id="p-rchead"></div><canvas id="rcc" width="1080" height="1500" role="img"></canvas><div class="row sp" style="margin-top:14px"><button class="go sweep" id="rcs">Share</button><button id="rcx">Close</button></div></dialog><dialog id="win" aria-labelledby="wt"></dialog><dialog id="dlg"><form id="df"></form></dialog>
 <div id="toast" role="status" hidden></div><div id="sync" role="status" hidden></div>
 
-<script src="motion.js"></script><script src="art.js"></script>
+<script src="motion.js?v=10"></script><script src="art.js?v=10"></script>
+<script>
+// If a phone still holds files from another version, fetch the right ones and start again, once.
+{const NEED=10,ss=window.sessionStorage;let tried;try{tried=ss.getItem('pl-heal')}catch(e){tried=1}
+if(window.V_MOTION===NEED&&window.V_ART===NEED){try{ss.removeItem('pl-heal')}catch(e){}}
+else if(!tried){ss.setItem('pl-heal',1);(async()=>{await Promise.all(['./','style.css?v='+NEED,'motion.js?v='+NEED,'art.js?v='+NEED].map(f=>fetch(f,{cache:'reload'})));if(window.caches)for(const k of await caches.keys())if(k.startsWith('planner-'))await caches.delete(k);location.reload()})().catch(()=>ss.removeItem('pl-heal'))}}
+</script>
 <script id="parser">
 // Turns "gym at 8, call Mike at 6:30 and send proposal" into tasks.
 const pad=n=>String(n).padStart(2,'0');
